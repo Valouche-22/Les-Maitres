@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les Maîtres — Plateformes de révision</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #FAF9F6; color: #1C1917; min-height: 100vh; padding: 2rem 1rem 3rem; }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 2rem; }
+  h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
+  header p { color: #78716C; margin-top: 0.4rem; font-size: 0.95rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  a.card { display: block; background: #fff; border: 1px solid #E7E5E0; border-radius: 1.25rem; padding: 1.4rem; text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s, border-color .15s; }
+  a.card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(28,25,23,.08); border-color: #C7D2FE; }
+  .emoji { font-size: 1.8rem; }
+  .name { font-size: 1.2rem; font-weight: 700; margin-top: .5rem; }
+  .desc { color: #57534E; font-size: .9rem; margin-top: .3rem; line-height: 1.45; }
+  .go { color: #4F46E5; font-weight: 600; font-size: .85rem; margin-top: .9rem; }
+  footer { text-align: center; color: #A8A29E; font-size: .8rem; margin-top: 2.5rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Les Maîtres</h1>
+    <p>Choisis ta matière et lance ta révision : parcours, fiches et examens.</p>
+  </header>
+  <div class="grid">
+    <a class="card" href="https://valouche-22.github.io/Gramma-Master/">
+      <div class="emoji">📝</div>
+      <div class="name">GrammaMaître</div>
+      <div class="desc">Grammaire : les 10 natures de mots, types et formes de phrases.</div>
+      <div class="go">Réviser →</div>
+    </a>
+    <a class="card" href="https://valouche-22.github.io/Lexique-Master/">
+      <div class="emoji">🧩</div>
+      <div class="name">LexiMaître</div>
+      <div class="desc">Lexique : morphologie lexicale, préfixes, suffixes et familles de mots.</div>
+      <div class="go">Réviser →</div>
+    </a>
+    <a class="card" href="https://valouche-22.github.io/Ortho-Master/">
+      <div class="emoji">🔤</div>
+      <div class="name">OrthoMaître</div>
+      <div class="desc">Orthographe : phonèmes, phonologie et système orthographique français.</div>
+      <div class="go">Réviser →</div>
+    </a>
+    <a class="card" href="https://valouche-22.github.io/Arts-Master/">
+      <div class="emoji">🎨</div>
+      <div class="name">ArtsMaître</div>
+      <div class="desc">Arts plastiques, histoire des arts et musique, avec les œuvres du cours en images.</div>
+      <div class="go">Réviser →</div>
+    </a>
+  </div>
+  <footer>Plateformes de révision de Valentin — L1 professorat des écoles, ISFEC Bretagne.</footer>
+</div>
+</body>
+</html>
