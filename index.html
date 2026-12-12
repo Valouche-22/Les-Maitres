@@ -3,105 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Les Maîtres — Plateformes de révision</title>
+<title>Les Maîtres</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #FAF9F6; color: #1C1917; min-height: 100vh; padding: 2rem 1rem 3rem; }
-  .wrap { max-width: 880px; margin: 0 auto; }
-  header { text-align: center; margin-bottom: 2rem; }
-  h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
-  header p { color: #78716C; margin-top: 0.4rem; font-size: 0.95rem; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-  a.card { display: block; background: #fff; border: 1px solid #E7E5E0; border-radius: 1.25rem; padding: 1.4rem; text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s, border-color .15s; }
-  a.card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(28,25,23,.08); border-color: #C7D2FE; }
-  .name { font-size: 1.2rem; font-weight: 700; }
-  .desc { color: #57534E; font-size: .9rem; margin-top: .3rem; line-height: 1.45; }
-  .progress { margin-top: 1rem; }
-  .progress-label { display: flex; justify-content: space-between; font-size: .78rem; color: #78716C; margin-bottom: .35rem; }
-  .bar { height: 6px; background: #E7E5E0; border-radius: 999px; overflow: hidden; }
-  .bar > div { height: 100%; background: #4F46E5; border-radius: 999px; width: 0; transition: width .4s; }
-  .best { font-size: .78rem; color: #78716C; margin-top: .5rem; }
-  .go { color: #4F46E5; font-weight: 600; font-size: .85rem; margin-top: .9rem; }
-  footer { text-align: center; color: #A8A29E; font-size: .8rem; margin-top: 2.5rem; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #FAF9F6; color: #1C1917; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; }
+  .wrap { width: 100%; max-width: 640px; }
+  h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; text-align: center; margin-bottom: 2rem; }
+  .list { display: flex; flex-direction: column; gap: .75rem; }
+  a.card { display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: #fff; border: 1px solid #E7E5E0; border-radius: 1rem; padding: 1.1rem 1.25rem; text-decoration: none; color: inherit; transition: border-color .15s, box-shadow .15s; }
+  a.card:hover { border-color: #C7D2FE; box-shadow: 0 6px 20px rgba(28,25,23,.06); }
+  .name { font-size: 1.05rem; font-weight: 700; }
+  .desc { color: #78716C; font-size: .85rem; margin-top: .15rem; }
+  .arrow { color: #A8A29E; font-size: 1rem; flex-shrink: 0; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>Les Maîtres</h1>
-    <p>Choisis ta matière et lance ta révision : parcours, fiches et examens.</p>
-  </header>
-  <div class="grid">
-    <a class="card" href="https://valouche-22.github.io/Gramma-Master/" data-key="grammamaitre_zen_v4" data-topics="natures,phrases" data-total="14">
-      <div class="name">GrammaMaître</div>
-      <div class="desc">Grammaire : les 10 natures de mots, types et formes de phrases.</div>
-      <div class="progress">
-        <div class="progress-label"><span class="steps">Pas encore commencé</span><span class="pct"></span></div>
-        <div class="bar"><div></div></div>
-        <div class="best"></div>
+  <h1>Les Maîtres</h1>
+  <div class="list">
+    <a class="card" href="https://valouche-22.github.io/Gramma-Master/">
+      <div>
+        <div class="name">GrammaMaître</div>
+        <div class="desc">Grammaire</div>
       </div>
-      <div class="go">Réviser →</div>
+      <div class="arrow">→</div>
     </a>
-    <a class="card" href="https://valouche-22.github.io/Lexique-Master/" data-key="leximaitre_zen_v4" data-topics="natures,phrases" data-total="14">
-      <div class="name">LexiMaître</div>
-      <div class="desc">Lexique : morphologie lexicale, préfixes, suffixes et familles de mots.</div>
-      <div class="progress">
-        <div class="progress-label"><span class="steps">Pas encore commencé</span><span class="pct"></span></div>
-        <div class="bar"><div></div></div>
-        <div class="best"></div>
+    <a class="card" href="https://valouche-22.github.io/Lexique-Master/">
+      <div>
+        <div class="name">LexiMaître</div>
+        <div class="desc">Lexique</div>
       </div>
-      <div class="go">Réviser →</div>
+      <div class="arrow">→</div>
     </a>
-    <a class="card" href="https://valouche-22.github.io/Ortho-Master/" data-key="orthomaitre_zen_v4" data-topics="natures,phrases" data-total="12">
-      <div class="name">OrthoMaître</div>
-      <div class="desc">Orthographe : phonèmes, phonologie et système orthographique français.</div>
-      <div class="progress">
-        <div class="progress-label"><span class="steps">Pas encore commencé</span><span class="pct"></span></div>
-        <div class="bar"><div></div></div>
-        <div class="best"></div>
+    <a class="card" href="https://valouche-22.github.io/Ortho-Master/">
+      <div>
+        <div class="name">OrthoMaître</div>
+        <div class="desc">Orthographe</div>
       </div>
-      <div class="go">Réviser →</div>
+      <div class="arrow">→</div>
     </a>
-    <a class="card" href="https://valouche-22.github.io/Arts-Master/" data-key="artsmaitre_zen_v4" data-topics="natures,phrases,musique" data-total="12">
-      <div class="name">ArtsMaître</div>
-      <div class="desc">Arts plastiques, histoire des arts et musique, avec les œuvres du cours en images.</div>
-      <div class="progress">
-        <div class="progress-label"><span class="steps">Pas encore commencé</span><span class="pct"></span></div>
-        <div class="bar"><div></div></div>
-        <div class="best"></div>
+    <a class="card" href="https://valouche-22.github.io/Arts-Master/">
+      <div>
+        <div class="name">ArtsMaître</div>
+        <div class="desc">Arts</div>
       </div>
-      <div class="go">Réviser →</div>
+      <div class="arrow">→</div>
     </a>
   </div>
-  <footer>Plateformes de révision de Valentin — L1 professorat des écoles, ISFEC Bretagne.</footer>
 </div>
-<script>
-  document.querySelectorAll('a.card').forEach(function (card) {
-    var total = parseInt(card.dataset.total, 10);
-    var done = 0, best = null;
-    try {
-      var raw = localStorage.getItem(card.dataset.key);
-      if (raw) {
-        var data = JSON.parse(raw);
-        card.dataset.topics.split(',').forEach(function (topic) {
-          var steps = data[topic] && data[topic].completedSteps;
-          if (Array.isArray(steps)) done += steps.length;
-        });
-        var evals = data.evaluations || {};
-        Object.keys(evals).forEach(function (k) {
-          var s = evals[k] && evals[k].bestScore;
-          if (typeof s === 'number' && (best === null || s > best)) best = s;
-        });
-      }
-    } catch (e) { /* progression illisible : on laisse l'état par défaut */ }
-    if (done > 0 || best !== null) {
-      var pct = Math.min(100, Math.round(done / total * 100));
-      card.querySelector('.steps').textContent = done + ' / ' + total + ' étapes terminées';
-      card.querySelector('.pct').textContent = pct + ' %';
-      card.querySelector('.bar > div').style.width = pct + '%';
-      if (best !== null) card.querySelector('.best').textContent = 'Meilleur examen : ' + best + ' / 20';
-    }
-  });
-</script>
 </body>
 </html>
