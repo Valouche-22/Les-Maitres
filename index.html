@@ -10,225 +10,107 @@
   .wrap { width: 100%; max-width: 640px; }
   h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; text-align: center; margin-bottom: 2rem; }
   h2 { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #78716C; margin: 1.75rem 0 .75rem; }
-  h2:first-of-type { margin-top: 0; }
   .list { display: flex; flex-direction: column; gap: .75rem; }
-  a.card, .card { display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: #fff; border: 1px solid #E7E5E0; border-radius: 1rem; padding: 1.1rem 1.25rem; text-decoration: none; color: inherit; transition: border-color .15s, box-shadow .15s; }
+  a.card { display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: #fff; border: 1px solid #E7E5E0; border-radius: 1rem; padding: 1.1rem 1.25rem; text-decoration: none; color: inherit; }
   a.card:hover { border-color: #C7D2FE; box-shadow: 0 6px 20px rgba(28,25,23,.06); }
-  .card.muted { background: transparent; border-style: dashed; color: #78716C; }
   .name { font-size: 1.05rem; font-weight: 700; }
   .desc { color: #78716C; font-size: .85rem; margin-top: .15rem; }
-  .arrow { color: #A8A29E; font-size: 1rem; flex-shrink: 0; }
+  .arrow { color: #A8A29E; }
   .passed .card { opacity: .55; }
-
+  #admin-overlay { position: fixed; inset: 0; z-index: 100; background: #FAF9F6; overflow-y: auto; display: none; }
+  #admin-overlay.open { display: block; }
+  .admin-wrap { max-width: 760px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+  .admin-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; gap: 1rem; flex-wrap: wrap; }
+  .admin-top h1 { text-align: left; margin: 0; }
+  .admin-btn { border: 1px solid #E7E5E0; background: #fff; color: #1C1917; border-radius: 9999px; padding: .55rem 1rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+  .admin-btn.dark { background: #1C1917; color: #FAF9F6; border-color: #1C1917; }
+  .admin-user { background: #fff; border: 1px solid #E7E5E0; border-radius: 1.25rem; padding: 1.1rem 1.25rem; margin-bottom: .75rem; }
+  .admin-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .badge { border-radius: 9999px; padding: .15rem .65rem; font-size: .75rem; font-weight: 700; background: #F5F5F4; color: #57534E; }
+  .badge.on { background: #DCFCE7; color: #166534; }
+  .badge.blocked { background: #FEE2E2; color: #991B1B; }
+  .meta { color: #57534E; font-size: .86rem; line-height: 1.6; margin-top: .55rem; white-space: pre-line; word-break: break-word; }
+  .switch-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: .9rem; padding-top: .9rem; border-top: 1px solid #F0EEE9; font-size: .9rem; font-weight: 600; }
+  .switch { position: relative; width: 52px; height: 30px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 100%; height: 100%; position: absolute; margin: 0; cursor: pointer; z-index: 2; }
+  .track { position: absolute; inset: 0; background: #E7E5E0; border-radius: 9999px; transition: .2s; }
+  .track::after { content: ''; position: absolute; width: 24px; height: 24px; border-radius: 50%; background: #fff; top: 3px; left: 3px; transition: .2s; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+  .switch input:checked + .track { background: #1C1917; }
+  .switch input:checked + .track::after { left: 25px; }
+  .rename { display: flex; gap: .4rem; margin-top: .9rem; }
+  .rename input { flex: 1; border: 1px solid #E7E5E0; border-radius: 9999px; padding: .5rem .95rem; font: inherit; font-size: .85rem; outline: none; }
+  .login { max-width: 380px; margin: 18vh auto 0; background: #fff; border: 1px solid #E7E5E0; border-radius: 1.5rem; padding: 2rem; text-align: center; box-shadow: 0 20px 50px rgba(28,25,23,.12); }
+  .login input { width: 100%; border: 1px solid #E7E5E0; border-radius: 1rem; padding: .85rem 1rem; font: inherit; font-size: 1.1rem; text-align: center; letter-spacing: .2em; outline: none; margin: 1.2rem 0; }
+  .login button { width: 100%; background: #1C1917; color: #FAF9F6; border: none; border-radius: 9999px; padding: .85rem; font: inherit; font-weight: 700; cursor: pointer; }
+  .spin { width: 34px; height: 34px; border: 3px solid #E7E5E0; border-top-color: #1C1917; border-radius: 50%; margin: 2rem auto; animation: sp .8s linear infinite; }
+  @keyframes sp { to { transform: rotate(360deg); } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Les Maîtres</h1>
-
   <h2>À réviser</h2>
   <div class="list" id="a-reviser">
     <a class="card" data-until="2026-12-15T10:30:00+01:00" href="https://valouche-22.github.io/Sciences-Master/">
-      <div>
-        <div class="name">1. SciencesMaître</div>
-        <div class="desc">Chimie, SVT, physique, histoire des sciences</div>
-      </div>
+      <div><div class="name">1. SciencesMaître</div><div class="desc">Chimie, SVT, physique, histoire des sciences</div></div>
       <div class="arrow">→</div>
     </a>
     <a class="card" data-until="2026-12-15T14:30:00+01:00" href="https://valouche-22.github.io/Arts-Master/">
-      <div>
-        <div class="name">2. ArtsMaître</div>
-        <div class="desc">Arts plastiques, histoire des arts, musique</div>
-      </div>
+      <div><div class="name">2. ArtsMaître</div><div class="desc">Arts plastiques, histoire des arts, musique</div></div>
       <div class="arrow">→</div>
     </a>
     <a class="card" data-until="2026-12-15T17:00:00+01:00" href="https://valouche-22.github.io/Republique-Master/">
-      <div>
-        <div class="name">3. Républimètre</div>
-        <div class="desc">Différenciation, laïcité, valeurs</div>
-      </div>
+      <div><div class="name">3. Républimètre</div><div class="desc">Différenciation, laïcité, valeurs</div></div>
       <div class="arrow">→</div>
     </a>
   </div>
-
   <h2>Évaluations passées</h2>
   <div class="list passed" id="passees">
     <a class="card" href="https://valouche-22.github.io/Gramma-Master/">
-      <div>
-        <div class="name">GrammaMaître</div>
-        <div class="desc">Français — grammaire</div>
-      </div>
+      <div><div class="name">GrammaMaître</div><div class="desc">Français — grammaire</div></div>
       <div class="arrow">→</div>
     </a>
     <a class="card" href="https://valouche-22.github.io/Lexique-Master/">
-      <div>
-        <div class="name">LexiMaître</div>
-        <div class="desc">Français — lexique</div>
-      </div>
+      <div><div class="name">LexiMaître</div><div class="desc">Français — lexique</div></div>
       <div class="arrow">→</div>
     </a>
     <a class="card" href="https://valouche-22.github.io/Ortho-Master/">
-      <div>
-        <div class="name">OrthoMaître</div>
-        <div class="desc">Français — orthographe</div>
-      </div>
+      <div><div class="name">OrthoMaître</div><div class="desc">Français — orthographe</div></div>
       <div class="arrow">→</div>
     </a>
     <a class="card" href="https://valouche-22.github.io/Conte-Master/">
-      <div>
-        <div class="name">ConteMaître</div>
-        <div class="desc">Français — littérature, le conte</div>
-      </div>
+      <div><div class="name">ConteMaître</div><div class="desc">Français — littérature, le conte</div></div>
       <div class="arrow">→</div>
     </a>
     <a class="card" href="https://valouche-22.github.io/Maths-Master/">
-      <div>
-        <div class="name">MathsMaître</div>
-        <div class="desc">Maths — exercices</div>
-      </div>
+      <div><div class="name">MathsMaître</div><div class="desc">Maths — exercices</div></div>
       <div class="arrow">→</div>
     </a>
     <a class="card" href="https://valouche-22.github.io/Geometrie-Master/">
-      <div>
-        <div class="name">GéoMaître</div>
-        <div class="desc">Maths — géométrie</div>
-      </div>
+      <div><div class="name">GéoMaître</div><div class="desc">Maths — géométrie</div></div>
       <div class="arrow">→</div>
     </a>
     <a class="card" href="https://valouche-22.github.io/Didactique-Master/">
-      <div>
-        <div class="name">DidactiMaître</div>
-        <div class="desc">Maths — didactique</div>
-      </div>
+      <div><div class="name">DidactiMaître</div><div class="desc">Maths — didactique</div></div>
       <div class="arrow">→</div>
     </a>
   </div>
 </div>
+<div id="admin-overlay"></div>
 <script>
-  // Bascule automatique : une évaluation passe dans « Évaluations passées » dès son heure de fin.
-  (function () {
-    var now = new Date();
-    var revise = document.getElementById('a-reviser');
-    var passees = document.getElementById('passees');
-    Array.prototype.slice.call(revise.querySelectorAll('[data-until]')).forEach(function (card) {
-      if (now >= new Date(card.getAttribute('data-until'))) {
-        card.classList.remove('muted');
-        passees.insertBefore(card, passees.children[window.__n=(window.__n||0)]); window.__n++;
-      }
-    });
-    if (!revise.children.length) revise.previousElementSibling.style.display = 'none';
-  })();
+(function () {
+  var now = new Date();
+  var revise = document.getElementById('a-reviser');
+  var passees = document.getElementById('passees');
+  Array.prototype.slice.call(revise.querySelectorAll('[data-until]')).forEach(function (card) {
+    if (now >= new Date(card.getAttribute('data-until'))) {
+      passees.insertBefore(card, passees.children[window.__n = (window.__n || 0)]); window.__n++;
+    }
+  });
+  if (!revise.children.length) revise.previousElementSibling.style.display = 'none';
+})();
 </script>
-
-<div class="wrap">
-  <h1>Les Maîtres</h1>
-
-  <h2>À réviser</h2>
-  <div class="list" id="a-reviser">
-    <a class="card" data-until="2026-12-15T10:30:00+01:00" href="https://valouche-22.github.io/Sciences-Master/">
-      <div>
-        <div class="name">1. SciencesMaître</div>
-        <div class="desc">Chimie, SVT, physique, histoire des sciences</div>
-      </div>
-      <div class="arrow">→</div>
-    </a>
-    <a class="card" data-until="2026-12-15T14:30:00+01:00" href="https://valouche-22.github.io/Arts-Master/">
-      <div>
-        <div class="name">2. ArtsMaître</div>
-        <div class="desc">Arts plastiques, histoire des arts, musique</div>
-      </div>
-      <div class="arrow">→</div>
-    </a>
-    <a class="card" data-until="2026-12-15T17:00:00+01:00" href="https://valouche-22.github.io/Republique-Master/">
-      <div>
-        <div class="name">3. Républimètre</div>
-        <div class="desc">Différenciation, laïcité, valeurs</div>
-      </div>
-      <div class="arrow">→</div>
-    </a>
-  </div>
-
-  <h2>Évaluations passées</h2>
-  <div class="list passed" id="passees">
-    <a class="card" href="https://valouche-22.github.io/Gramma-Master/">
-      <div>
-        <div class="name">GrammaMaître</div>
-        <div class="desc">Français — grammaire</div>
-      </div>
-      <div class="arrow">→</div>
-    </a>
-    <a class="card" href="https://valouche-22.github.io/Lexique-Master/">
-      <div>
-        <div class="name">LexiMaître</div>
-        <div class="desc">Français — lexique</div>
-      </div>
-      <div class="arrow">→</div>
-    </a>
-    <a class="card" href="https://valouche-22.github.io/Ortho-Master/">
-      <div>
-        <div class="name">OrthoMaître</div>
-        <div class="desc">Français — orthographe</div>
-      </div>
-      <div class="arrow">→</div>
-    </a>
-    <a class="card" href="https://valouche-22.github.io/Conte-Master/">
-      <div>
-        <div class="name">ConteMaître</div>
-        <div class="desc">Français — littérature, le conte</div>
-      </div>
-      <div class="arrow">→</div>
-    </a>
-    <a class="card" href="https://valouche-22.github.io/Maths-Master/">
-      <div>
-        <div class="name">MathsMaître</div>
-        <div class="desc">Maths — exercices</div>
-      </div>
-      <div class="arrow">→</div>
-    </a>
-    <a class="card" href="https://valouche-22.github.io/Geometrie-Master/">
-      <div>
-        <div class="name">GéoMaître</div>
-        <div class="desc">Maths — géométrie</div>
-      </div>
-      <div class="arrow">→</div>
-    </a>
-    <a class="card" href="https://valouche-22.github.io/Didactique-Master/">
-      <div>
-        <div class="name">DidactiMaître</div>
-        <div class="desc">Maths — didactique</div>
-      </div>
-      <div class="arrow">→</div>
-    </a>
-  </div>
-</div>
-<script>
-  // Bascule automatique : une évaluation passe dans « Évaluations passées » dès son heure de fin.
-  (function () {
-    var now = new Date();
-    var revise = document.getElementById('a-reviser');
-    var passees = document.getElementById('passees');
-    Array.prototype.slice.call(revise.querySelectorAll('[data-until]')).forEach(function (card) {
-      if (now >= new Date(card.getAttribute('data-until'))) {
-        card.classList.remove('muted');
-        passees.insertBefore(card, passees.children[window.__n=(window.__n||0)]); window.__n++;
-      }
-    });
-    if (!revise.children.length) revise.previousElementSibling.style.display = 'none';
-  })();
-</script>
-
-<script>
-  (function () {
-    var now = new Date();
-    var revise = document.getElementById('a-reviser');
-    var passees = document.getElementById('passees');
-    Array.prototype.slice.call(revise.querySelectorAll('[data-until]')).forEach(function (card) {
-      if (now >= new Date(card.getAttribute('data-until'))) {
-        passees.insertBefore(card, passees.children[window.__n=(window.__n||0)]); window.__n++;
-      }
-    });
-    if (!revise.children.length) revise.previousElementSibling.style.display = 'none';
-  })();
-</script>
+<script src="presence.js"></script>
+<script src="admin.js"></script>
 </body>
 </html>
