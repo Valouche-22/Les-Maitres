@@ -20,44 +20,6 @@
   .arrow { color: #A8A29E; font-size: 1rem; flex-shrink: 0; }
   .passed .card { opacity: .55; }
 
-  #ai-btn { position: fixed; right: 1rem; bottom: 5rem; z-index: 30; display: inline-flex; align-items: center; gap: .5rem; background: #1C1917; color: #fff; border: 1px solid #1C1917; border-radius: 9999px; padding: .65rem 1rem; font: inherit; font-size: .78rem; font-weight: 600; cursor: pointer; box-shadow: 0 4px 14px rgba(28,25,23,.18); } @media (min-width: 640px) { #ai-btn { bottom: 1.25rem; right: 1.25rem; background: rgba(255,255,255,.95); color: #57534E; border-color: #E7E5E0; } }
-  #ai-panel { position: fixed; inset: 0; z-index: 50; background: #fff; display: none; flex-direction: column; overflow: hidden; } @media (min-width: 640px) { #ai-panel { inset: auto 1.25rem 1.25rem auto; width: 380px; height: 540px; max-height: 82vh; border: 1px solid #E7E5E0; border-radius: 1.5rem; box-shadow: 0 20px 50px rgba(28,25,23,.18); } } #ai-panel-old { margin: 0 auto; z-index: 51; background: #fff; border: 1px solid #E7E5E0; border-radius: 1.25rem; box-shadow: 0 20px 50px rgba(28,25,23,.22); display: none; flex-direction: column; overflow: hidden; }
-  #ai-panel.open { display: flex; }
-  #ai-head { display: flex; justify-content: space-between; align-items: center; padding: .9rem 1rem; border-bottom: 1px solid #E7E5E0; background: #FAF9F6; font-size: .85rem; font-weight: 600; }
-  #ai-head button { background: none; border: none; font-size: 1.1rem; cursor: pointer; color: #78716C; }
-  #ai-msgs { padding: 1rem 1.1rem; overflow-y: auto; display: flex; flex-direction: column; gap: .7rem; font-size: .92rem; line-height: 1.45; }
-  .ai-msg { white-space: pre-line; border-radius: 1rem; padding: .6rem .85rem; max-width: 90%; font-size: .78rem; line-height: 1.55; }
-  .ai-msg.me { align-self: flex-end; background: #1C1917; color: #FAF9F6; }
-  .ai-msg.bot { align-self: flex-start; background: #FAF9F6; border: 1px solid #E7E5E0; border-bottom-left-radius: .35rem; } .ai-msg.me { border-bottom-right-radius: .35rem; }
-  #ai-form { display: flex; gap: .5rem; padding: .8rem; border-top: 1px solid #E7E5E0; }
-  #ai-input { flex: 1; border: 1px solid #E7E5E0; border-radius: 9999px; padding: .65rem 1rem; font: inherit; font-size: .92rem; outline: none; }
-  #ai-send { background: #1C1917; color: #FAF9F6; border: none; border-radius: 9999px; padding: .65rem 1.1rem; font: inherit; font-weight: 700; cursor: pointer; }
-
-  #admin-overlay { position: fixed; inset: 0; z-index: 100; background: #FAF9F6; overflow-y: auto; display: none; }
-  #admin-overlay.open { display: block; }
-  .admin-wrap { max-width: 960px; margin: 0 auto; padding: 2rem 1rem 4rem; }
-  .admin-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
-  .admin-top h1 { text-align: left; margin: 0; }
-  .admin-close { background: #1C1917; color: #FAF9F6; border: none; border-radius: 9999px; padding: .6rem 1.1rem; font: inherit; font-weight: 700; cursor: pointer; }
-  .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .75rem; margin-bottom: 1.5rem; }
-  .admin-stat { background: #fff; border: 1px solid #E7E5E0; border-radius: 1rem; padding: 1rem 1.1rem; }
-  .admin-stat b { font-size: 1.5rem; display: block; }
-  .admin-stat span { color: #78716C; font-size: .82rem; }
-  .admin-section { background: #fff; border: 1px solid #E7E5E0; border-radius: 1.25rem; padding: 1.25rem; margin-bottom: 1rem; }
-  .admin-section h3 { margin-bottom: .9rem; font-size: 1rem; }
-  .admin-user { border: 1px solid #E7E5E0; border-radius: 1rem; padding: 1rem; margin-bottom: .75rem; }
-  .admin-user .row { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-  .admin-badge { background: #DCFCE7; color: #166534; border-radius: 9999px; padding: .15rem .6rem; font-size: .75rem; font-weight: 700; }
-  .admin-meta { color: #57534E; font-size: .85rem; line-height: 1.55; margin-top: .5rem; white-space: pre-line; word-break: break-word; }
-  .admin-btn { border: none; border-radius: 9999px; padding: .45rem .95rem; font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; margin: .6rem .4rem 0 0; }
-  .admin-btn.dark { background: #1C1917; color: #FAF9F6; }
-  .admin-btn.red { background: #B91C1C; color: #fff; }
-  .admin-btn.light { background: #F5F5F4; color: #1C1917; border: 1px solid #E7E5E0; }
-  .admin-login { max-width: 380px; margin: 18vh auto 0; background: #fff; border: 1px solid #E7E5E0; border-radius: 1.5rem; padding: 2rem; text-align: center; box-shadow: 0 20px 50px rgba(28,25,23,.12); }
-  .admin-login input { width: 100%; border: 1px solid #E7E5E0; border-radius: 1rem; padding: .85rem 1rem; font: inherit; font-size: 1.1rem; text-align: center; letter-spacing: .2em; outline: none; margin: 1.2rem 0; }
-  .admin-login button { width: 100%; background: #1C1917; color: #FAF9F6; border: none; border-radius: 9999px; padding: .85rem; font: inherit; font-weight: 700; cursor: pointer; }
-  .admin-spin { width: 34px; height: 34px; border: 3px solid #E7E5E0; border-top-color: #1C1917; border-radius: 50%; margin: 2rem auto; animation: adminspin .8s linear infinite; }
-  @keyframes adminspin { to { transform: rotate(360deg); } }
 </style>
 </head>
 <body>
@@ -158,157 +120,115 @@
   })();
 </script>
 
-<div id="admin-overlay"></div>
-<button id="ai-btn" type="button"><span aria-hidden="true">💬</span> Aide</button>
-<div id="ai-panel" role="dialog" aria-label="Assistant IA général">
-  <div id="ai-head"><span>✦ Assistant général</span><button id="ai-close" type="button" aria-label="Fermer">×</button></div>
-  <div id="ai-msgs"><div class="ai-msg bot">Salut ! Pose-moi une question sur n'importe quelle matière des Maîtres, ou autre chose.</div></div>
-  <div id="ai-form"><input id="ai-input" placeholder="Écris ta question…" autocomplete="off"><button id="ai-send" type="button">Envoyer</button></div>
+<div class="wrap">
+  <h1>Les Maîtres</h1>
+
+  <h2>À réviser</h2>
+  <div class="list" id="a-reviser">
+    <a class="card" data-until="2026-12-15T10:30:00+01:00" href="https://valouche-22.github.io/Sciences-Master/">
+      <div>
+        <div class="name">1. SciencesMaître</div>
+        <div class="desc">Chimie, SVT, physique, histoire des sciences</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+    <a class="card" data-until="2026-12-15T14:30:00+01:00" href="https://valouche-22.github.io/Arts-Master/">
+      <div>
+        <div class="name">2. ArtsMaître</div>
+        <div class="desc">Arts plastiques, histoire des arts, musique</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+    <a class="card" data-until="2026-12-15T17:00:00+01:00" href="https://valouche-22.github.io/Republique-Master/">
+      <div>
+        <div class="name">3. Républimètre</div>
+        <div class="desc">Différenciation, laïcité, valeurs</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+  </div>
+
+  <h2>Évaluations passées</h2>
+  <div class="list passed" id="passees">
+    <a class="card" href="https://valouche-22.github.io/Gramma-Master/">
+      <div>
+        <div class="name">GrammaMaître</div>
+        <div class="desc">Français — grammaire</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+    <a class="card" href="https://valouche-22.github.io/Lexique-Master/">
+      <div>
+        <div class="name">LexiMaître</div>
+        <div class="desc">Français — lexique</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+    <a class="card" href="https://valouche-22.github.io/Ortho-Master/">
+      <div>
+        <div class="name">OrthoMaître</div>
+        <div class="desc">Français — orthographe</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+    <a class="card" href="https://valouche-22.github.io/Conte-Master/">
+      <div>
+        <div class="name">ConteMaître</div>
+        <div class="desc">Français — littérature, le conte</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+    <a class="card" href="https://valouche-22.github.io/Maths-Master/">
+      <div>
+        <div class="name">MathsMaître</div>
+        <div class="desc">Maths — exercices</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+    <a class="card" href="https://valouche-22.github.io/Geometrie-Master/">
+      <div>
+        <div class="name">GéoMaître</div>
+        <div class="desc">Maths — géométrie</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+    <a class="card" href="https://valouche-22.github.io/Didactique-Master/">
+      <div>
+        <div class="name">DidactiMaître</div>
+        <div class="desc">Maths — didactique</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+  </div>
 </div>
 <script>
-(function () {
-  var btn = document.getElementById('ai-btn'), panel = document.getElementById('ai-panel');
-  var msgs = document.getElementById('ai-msgs'), input = document.getElementById('ai-input');
-  var history = [];
-  btn.onclick = function () { panel.classList.toggle('open'); if (panel.classList.contains('open')) input.focus(); };
-  document.getElementById('ai-close').onclick = function () { panel.classList.remove('open'); };
-  function add(text, who) { var d = document.createElement('div'); d.className = 'ai-msg ' + who; d.textContent = text; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d; }
-  async function send() {
-    var q = input.value.trim(); if (!q) return;
-    input.value = '';
-    var digits = q.replace(/\D/g, '');
-    if (adminStage === 0 && digits.length === 10 && await sha(digits) === 'e3bc3be231074e8983dc21f57d82c9faed2b03e9bce4916138842abd4e1b9a1c') { openAdminLogin(); return; }
-    if (adminStage === 1) { adminStage = 0; if (await sha(digits) === '3b0bb993a1ac2423228f8fabf42b5dd82a11f708365299463e5aeb6f494c74ea') { showAdmin(); } else { add('Code incorrect.', 'bot'); } return; }
-    add(q, 'me'); history.push({ role: 'user', content: q });
-    var wait = add('…', 'bot');
-    var key = localStorage.getItem('grammamaitre_gemini_api_key_v1') || '';
-    if (!key) { wait.textContent = "Aucune clé API installée. Ouvre une plateforme, clique sur la clé en haut à droite et installe ta clé gratuite."; return; }
-    var system = "Tu es l'assistant IA général des plateformes Les Maîtres de Valentin, étudiant en L1 professorat des écoles. Tu réponds à tout, surtout ses cours : français, maths, sciences, arts, valeurs de la République. Réponses claires, pas excessivement longues, une idée par ligne, sauts de ligne entre les idées. Pas de tableau, pas de barres |, pas de titres #. QCM seulement si on te le demande ou si c'est vraiment utile pour valider une notion.";
-    try {
-      var text = '';
-      if (key.indexOf('gsk_') === 0) {
-        var r = await fetch('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key }, body: JSON.stringify({ model: 'openai/gpt-oss-120b', messages: [{ role: 'system', content: system }].concat(history.slice(-10)), max_completion_tokens: 900, temperature: 0.4 }) });
-        var data = await r.json();
-        if (!r.ok) throw new Error(data.error && data.error.message || 'Erreur Groq');
-        text = data.choices[0].message.content;
-      } else {
-        var r2 = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: history.slice(-10).map(function (m) { return { role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.content }] }; }), generationConfig: { maxOutputTokens: 2048, temperature: 0.4 } }) });
-        var d2 = await r2.json();
-        if (!r2.ok) throw new Error(d2.error && d2.error.message || 'Erreur Gemini');
-        text = d2.candidates[0].content.parts.filter(function (x) { return x.text && !x.thought; }).map(function (x) { return x.text; }).join('');
+  // Bascule automatique : une évaluation passe dans « Évaluations passées » dès son heure de fin.
+  (function () {
+    var now = new Date();
+    var revise = document.getElementById('a-reviser');
+    var passees = document.getElementById('passees');
+    Array.prototype.slice.call(revise.querySelectorAll('[data-until]')).forEach(function (card) {
+      if (now >= new Date(card.getAttribute('data-until'))) {
+        card.classList.remove('muted');
+        passees.insertBefore(card, passees.children[window.__n=(window.__n||0)]); window.__n++;
       }
-      wait.textContent = text.trim() || "Je n'ai pas de réponse, réessaie.";
-      history.push({ role: 'assistant', content: wait.textContent });
-    } catch (e) { wait.textContent = "Ça n'a pas marché : " + e.message; }
-    msgs.scrollTop = msgs.scrollHeight;
-  }
-
-  var adminStage = 0;
-  async function sha(s) { var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function openAdminLogin() {
-    var ov = document.getElementById('admin-overlay');
-    ov.className = 'open';
-    ov.innerHTML = '<div class="admin-login"><div style="font-size:1.4rem;font-weight:800">Les Maîtres</div><div style="color:#78716C;margin-top:.4rem">Interface de gestion</div><input id="admin-code" type="password" inputmode="numeric" placeholder="Code" autocomplete="off"><button id="admin-go" type="button">Déverrouiller</button><div id="admin-err" style="color:#B91C1C;margin-top:.8rem;font-size:.85rem"></div></div>';
-    var input = document.getElementById('admin-code'); input.focus();
-    async function go() {
-      if (await sha(input.value.replace(/\D/g, '')) === '3b0bb993a1ac2423228f8fabf42b5dd82a11f708365299463e5aeb6f494c74ea') {
-        ov.innerHTML = '<div class="admin-login"><div style="font-weight:800">Chargement de la gestion…</div><div class="admin-spin"></div><div style="color:#78716C;font-size:.85rem">Récupération des utilisateurs, des visites et des messages</div></div>';
-        setTimeout(showAdmin, 900);
-      } else { document.getElementById('admin-err').textContent = 'Code incorrect.'; }
-    }
-    document.getElementById('admin-go').onclick = go;
-    input.onkeydown = function (e) { if (e.key === 'Enter') go(); };
-  }
-  function showAdmin() {
-    var ov = document.getElementById('admin-overlay'); ov.className = 'open';
-    var registry = {}; try { registry = JSON.parse(localStorage.getItem('lesmaitres_registry') || '{}'); } catch (e) {}
-    ov.innerHTML = '<div class="admin-wrap">' +
-      '<div class="admin-top"><h1>Gestion des Maîtres</h1><span><button class="admin-close" id="admin-refresh" type="button" style="background:#fff;color:#1C1917;border:1px solid #E7E5E0;margin-right:.5rem">Actualiser</button><button class="admin-close" id="admin-close" type="button">Fermer</button></span></div>' +
-      '<div class="admin-grid">' +
-      '<div class="admin-stat"><b id="stat-online">…</b><span>En ligne maintenant</span></div>' +
-      '<div class="admin-stat"><b id="stat-known">' + Object.keys(registry).length + '</b><span>Utilisateurs connus</span></div></div>' +
-      '<div class="admin-section"><h3>Utilisateurs</h3><button class="admin-btn light" id="admin-unblock-all" type="button">Réinitialiser tous les blocages</button><div id="admin-online" style="margin-top:1rem">Recherche des personnes connectées…</div></div>' +
-      '</div>';
-    document.getElementById('admin-close').onclick = function () { ov.className = ''; ov.innerHTML = ''; if (window.__adminTimer) clearInterval(window.__adminTimer); };
-    document.getElementById('admin-refresh').onclick = function () { showAdmin(); };
-    if (window.__adminTimer) clearInterval(window.__adminTimer);
-    window.__adminTimer = setInterval(function () { if (document.getElementById('admin-overlay').className === 'open' && document.getElementById('admin-refresh')) showAdmin(); }, 30000);
-    document.getElementById('admin-unblock-all').onclick = function () { localStorage.removeItem('lesmaitres_blocked'); localStorage.removeItem('lesmaitres_blocked_set'); fetch('https://ntfy.sh/lesmaitres-live-8f42c71d9a', { method: 'POST', body: JSON.stringify({ t: 'unblock-all' }) }); showAdmin(); };
-    function userCard(v, onlineNow) {
-      var names = {}; try { names = JSON.parse(localStorage.getItem('lesmaitres_names') || '{}'); } catch (e) {}
-      var blockedSet = {}; try { blockedSet = JSON.parse(localStorage.getItem('lesmaitres_blocked_set') || '{}'); } catch (e) {}
-      return '<div class="admin-user"><div class="row"><b>' + esc(names[v.id] || ('Utilisateur ' + v.id)) + '</b><span>' +
-        (onlineNow ? '<span class="admin-badge">En ligne</span>' : '<span class="admin-badge" style="background:#F5F5F4;color:#78716C">Hors ligne</span>') +
-        ' <span class="admin-badge" style="' + (blockedSet[v.id] ? 'background:#FEE2E2;color:#991B1B' : 'background:#F5F5F4;color:#57534E') + '">' + (blockedSet[v.id] ? 'Bloqué' : 'Non bloqué') + '</span></span></div>' +
-        '<div class="admin-meta">Site : ' + esc(v.page || '?') + '\nDernière activité : ' + esc(v.when ? new Date(v.when).toLocaleString('fr-FR') : '?') +
-        '\nAppareil : ' + esc(v.ua || '?') + '\nÉcran : ' + esc(v.screen || '?') + ' · Langue : ' + esc(v.lang || '?') + '</div>' +
-        '<details style="margin-top:.6rem"><summary style="cursor:pointer;font-size:.85rem;font-weight:700">Détail</summary><div class="admin-meta">Code utilisateur : ' + esc(v.id) + '\nVisite enregistrée : ' + esc(v.page || '?') + ' — ' + esc(v.when ? new Date(v.when).toLocaleString('fr-FR') : '?') + '</div></details>' +
-        '<div style="margin-top:.7rem;display:flex;gap:.4rem"><input data-name-input="' + esc(v.id) + '" placeholder="Nom (ex. prénom de ton ami)" value="' + esc(names[v.id] || '') + '" style="flex:1;border:1px solid #E7E5E0;border-radius:9999px;padding:.45rem .9rem;font:inherit;font-size:.82rem;outline:none"><button class="admin-btn light" data-rename="' + esc(v.id) + '" type="button" style="margin:0">Renommer</button></div>' +
-        '<button class="admin-btn red" data-block="' + esc(v.id) + '" type="button">Bloquer</button>' +
-        '<button class="admin-btn light" data-unblock="' + esc(v.id) + '" type="button">Débloquer</button>' +
-        '<button class="admin-btn dark" data-key="' + esc(v.id) + '" type="button">Envoyer ma clé API</button></div>';
-    }
-    function bindActions(root) {
-      root.querySelectorAll('[data-block]').forEach(function (b) { b.onclick = function () { var s = {}; try { s = JSON.parse(localStorage.getItem('lesmaitres_blocked_set') || '{}'); } catch (e) {} s[b.getAttribute('data-block')] = 1; localStorage.setItem('lesmaitres_blocked_set', JSON.stringify(s)); fetch('https://ntfy.sh/lesmaitres-live-8f42c71d9a', { method: 'POST', body: JSON.stringify({ t: 'block', to: b.getAttribute('data-block') }) }); showAdmin(); }; });
-      root.querySelectorAll('[data-rename]').forEach(function (b) { b.onclick = function () { var inp = root.querySelector('[data-name-input="' + b.getAttribute('data-rename') + '"]'); var names = {}; try { names = JSON.parse(localStorage.getItem('lesmaitres_names') || '{}'); } catch (e) {} names[b.getAttribute('data-rename')] = inp.value.trim(); localStorage.setItem('lesmaitres_names', JSON.stringify(names)); showAdmin(); }; });
-      root.querySelectorAll('[data-unblock]').forEach(function (b) { b.onclick = function () { var s = {}; try { s = JSON.parse(localStorage.getItem('lesmaitres_blocked_set') || '{}'); } catch (e) {} delete s[b.getAttribute('data-unblock')]; localStorage.setItem('lesmaitres_blocked_set', JSON.stringify(s)); fetch('https://ntfy.sh/lesmaitres-live-8f42c71d9a', { method: 'POST', body: JSON.stringify({ t: 'unblock', to: b.getAttribute('data-unblock') }) }); showAdmin(); }; });
-      root.querySelectorAll('[data-key]').forEach(function (b) { b.onclick = function () { var k = localStorage.getItem('grammamaitre_gemini_api_key_v1') || ''; if (!k) { b.textContent = 'Aucune clé ici'; return; } fetch('https://ntfy.sh/lesmaitres-live-8f42c71d9a', { method: 'POST', body: JSON.stringify({ t: 'key', to: b.getAttribute('data-key'), key: k }) }); b.textContent = 'Clé envoyée'; }; });
-    }
-    var online = {};
-    function renderOnline() {
-      var now = Date.now(); var ids = Object.keys(online).filter(function (id) { return now - online[id].when < 45000; });
-      var myId = localStorage.getItem('lesmaitres_visitor_id');
-      var stat = document.getElementById('stat-online'); if (stat) stat.textContent = ids.filter(function (id) { return id !== myId; }).length;
-      var box = document.getElementById('admin-online'); if (!box) return;
-      var all = {}; Object.keys(registry).forEach(function (id) { all[id] = registry[id]; }); ids.forEach(function (id) { all[id] = online[id]; });
-      var allIds = Object.keys(all).filter(function (id) { return id !== myId; }).sort(function (a, b) { return (all[b].when || 0) - (all[a].when || 0); });
-      box.innerHTML = allIds.length ? allIds.map(function (id) { return userCard(all[id], ids.indexOf(id) >= 0); }).join('') : '<div class="admin-meta">Aucun utilisateur pour le moment.</div>';
-      bindActions(box);
-    }
-    renderOnline();
-    var esAdmin = new EventSource('https://ntfy.sh/lesmaitres-live-8f42c71d9a/sse');
-    esAdmin.onmessage = function (ev) { try { var m = JSON.parse(JSON.parse(ev.data).message); if (m.t === 'presence') { online[m.id] = m; registry[m.id] = { id: m.id, page: m.page, ua: m.ua, lang: m.lang, screen: m.screen, when: m.when }; try { localStorage.setItem('lesmaitres_registry', JSON.stringify(registry)); } catch (e) {} renderOnline(); } } catch (e) {} };
-    setInterval(renderOnline, 15000);
-  }
-  if (location.hash === '#gestion') openAdminLogin();
-  try { var vs = JSON.parse(localStorage.getItem('lesmaitres_visits') || '[]'); vs.push({ when: new Date().toLocaleString('fr-FR'), page: 'Les Maîtres (hub)' }); localStorage.setItem('lesmaitres_visits', JSON.stringify(vs.slice(-200))); } catch (e) {}
-  if (localStorage.getItem('lesmaitres_blocked')) { document.body.innerHTML = '<div style="font-family:system-ui;padding:3rem 1.5rem;text-align:center"><h1>Accès bloqué</h1><p style="margin-top:1rem;color:#78716C">Vous n\'avez plus accès aux Maîtres sur cet appareil.</p></div>'; }
-  document.getElementById('ai-send').onclick = send;
-  input.onkeydown = function (e) { if (e.key === 'Enter') send(); };
-})();
+    });
+    if (!revise.children.length) revise.previousElementSibling.style.display = 'none';
+  })();
 </script>
-<script>
-// Présence en ligne + ordres de gestion (blocage, envoi de clé) via relais temps réel
-(function () {
-  try {
-    var vid = localStorage.getItem('lesmaitres_visitor_id');
-    if (!vid) { vid = Math.random().toString(36).slice(2, 10); localStorage.setItem('lesmaitres_visitor_id', vid); }
-    var topic = 'lesmaitres-live-8f42c71d9a';
-    function beat() {
-      fetch('https://ntfy.sh/' + topic, { method: 'POST', body: JSON.stringify({ t: 'presence', id: vid, page: location.pathname, ua: navigator.userAgent.slice(0, 90), lang: navigator.language, screen: screen.width + 'x' + screen.height, when: Date.now(), known: (function () { try { return Object.values(JSON.parse(localStorage.getItem('lesmaitres_registry') || '{}')).slice(-20); } catch (e) { return []; } })() }) }).catch(function () {});
-    }
-    beat(); setInterval(beat, 20000);
-    setInterval(function () {
-      if (!localStorage.getItem('lesmaitres_blocked')) return;
-      fetch('https://ntfy.sh/' + topic + '/json?poll=1&since=40s').then(function (r) { return r.text(); }).then(function (txt) {
-        txt.split('\n').forEach(function (line) { try { var m = JSON.parse(JSON.parse(line).message); if (m.t === 'unblock-all' || (m.t === 'unblock' && m.to === vid)) { localStorage.removeItem('lesmaitres_blocked'); location.reload(); } } catch (e) {} });
-      }).catch(function () {});
-    }, 12000);
 
-    var es = new EventSource('https://ntfy.sh/' + topic + '/sse');
-    es.onmessage = function (ev) {
-      try {
-        var m = JSON.parse(JSON.parse(ev.data).message);
-        if (m.t === 'presence') { try { var reg = JSON.parse(localStorage.getItem('lesmaitres_registry') || '{}'); reg[m.id] = { id: m.id, page: m.page, ua: m.ua, lang: m.lang, screen: m.screen, when: m.when }; (m.known || []).forEach(function (k) { if (!reg[k.id] || (k.when || 0) > (reg[k.id].when || 0)) reg[k.id] = k; }); localStorage.setItem('lesmaitres_registry', JSON.stringify(reg)); } catch (e) {} return; }
-        if (m.t === 'unblock-all' || (m.t === 'unblock' && m.to === vid)) { localStorage.removeItem('lesmaitres_blocked'); location.reload(); return; }
-        if (m.to !== vid) return;
-        if (m.t === 'block') { localStorage.setItem('lesmaitres_blocked', '1'); document.body.innerHTML = '<div style="font-family:system-ui;padding:3rem 1.5rem;text-align:center"><h1>Accès bloqué</h1><p style="margin-top:1rem;color:#78716C">Vous n\'avez plus accès aux Maîtres.</p></div>'; }
-        if (m.t === 'key' && m.key) { localStorage.setItem('grammamaitre_gemini_api_key_v1', m.key); var n = document.createElement('div'); n.textContent = 'Clé API reçue : tu peux utiliser l\'assistant IA.'; n.style.cssText = 'position:fixed;top:1rem;left:50%;transform:translateX(-50%);z-index:9999;background:#1C1917;color:#FAF9F6;padding:.8rem 1.2rem;border-radius:9999px;font-family:system-ui;font-size:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.25)'; document.body.appendChild(n); setTimeout(function () { n.remove(); }, 8000); }
-      } catch (e) {}
-    };
-  } catch (e) {}
-})();
+<script>
+  (function () {
+    var now = new Date();
+    var revise = document.getElementById('a-reviser');
+    var passees = document.getElementById('passees');
+    Array.prototype.slice.call(revise.querySelectorAll('[data-until]')).forEach(function (card) {
+      if (now >= new Date(card.getAttribute('data-until'))) {
+        passees.insertBefore(card, passees.children[window.__n=(window.__n||0)]); window.__n++;
+      }
+    });
+    if (!revise.children.length) revise.previousElementSibling.style.display = 'none';
+  })();
 </script>
 </body>
 </html>
