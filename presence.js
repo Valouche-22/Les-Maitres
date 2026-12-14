@@ -5,9 +5,9 @@
     if (!vid) { vid = Math.random().toString(36).slice(2, 10); localStorage.setItem('lesmaitres_visitor_id', vid); }
     var topic = 'lesmaitres-live-8f42c71d9a';
     function send(obj) { return fetch('https://ntfy.sh/' + topic, { method: 'POST', body: JSON.stringify(obj) }).catch(function () {}); }
-    function registry() { try { return JSON.parse(localStorage.getItem('lesmaitres_registry') || '{}'); } catch (e) { return {}; } }
+    function registry() { try { return JSON.parse(localStorage.getItem('lesmaitres_registry_v2') || '{}'); } catch (e) { return {}; } }
     function beat() {
-      send({ t: 'presence', id: vid, page: location.pathname, ua: navigator.userAgent.slice(0, 110), lang: navigator.language, screen: screen.width + 'x' + screen.height, hasKey: !!localStorage.getItem('grammamaitre_gemini_api_key_v1'), blocked: !!localStorage.getItem('lesmaitres_blocked'), when: Date.now(), known: Object.values(registry()).slice(-20) });
+      send({ t: 'presence', id: vid, page: location.pathname, ua: navigator.userAgent.slice(0, 110), lang: navigator.language, screen: screen.width + 'x' + screen.height, hasKey: !!localStorage.getItem('grammamaitre_gemini_api_key_v1'), blocked: !!localStorage.getItem('lesmaitres_blocked'), when: Date.now() });
     }
     function applyBlock() {
       document.body.innerHTML = '<div style="font-family:system-ui;padding:3rem 1.5rem;text-align:center"><h1>Accès bloqué</h1><p style="margin-top:1rem;color:#78716C">Vous n\'avez plus accès aux Maîtres.</p><p style="margin-top:.5rem;color:#A8A29E;font-size:.85rem">Vérification du déblocage toutes les 12 secondes…</p></div>';
@@ -28,7 +28,7 @@
           var reg = registry();
           reg[m.id] = { id: m.id, page: m.page, ua: m.ua, lang: m.lang, screen: m.screen, hasKey: m.hasKey, blocked: m.blocked, when: m.when };
           (m.known || []).forEach(function (k) { if (!reg[k.id] || (k.when || 0) > (reg[k.id].when || 0)) reg[k.id] = k; });
-          localStorage.setItem('lesmaitres_registry', JSON.stringify(reg));
+          localStorage.setItem('lesmaitres_registry_v2', JSON.stringify(reg));
           return;
         }
         if (m.t === 'unblock-all' || (m.t === 'unblock' && m.to === vid)) { localStorage.removeItem('lesmaitres_blocked'); send({ t: 'ack', id: vid, what: 'unblock', when: Date.now() }); location.reload(); return; }
