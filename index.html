@@ -32,6 +32,32 @@
   #ai-form { display: flex; gap: .5rem; padding: .8rem; border-top: 1px solid #E7E5E0; }
   #ai-input { flex: 1; border: 1px solid #E7E5E0; border-radius: 9999px; padding: .65rem 1rem; font: inherit; font-size: .92rem; outline: none; }
   #ai-send { background: #1C1917; color: #FAF9F6; border: none; border-radius: 9999px; padding: .65rem 1.1rem; font: inherit; font-weight: 700; cursor: pointer; }
+
+  #admin-overlay { position: fixed; inset: 0; z-index: 100; background: #FAF9F6; overflow-y: auto; display: none; }
+  #admin-overlay.open { display: block; }
+  .admin-wrap { max-width: 960px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+  .admin-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+  .admin-top h1 { text-align: left; margin: 0; }
+  .admin-close { background: #1C1917; color: #FAF9F6; border: none; border-radius: 9999px; padding: .6rem 1.1rem; font: inherit; font-weight: 700; cursor: pointer; }
+  .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .75rem; margin-bottom: 1.5rem; }
+  .admin-stat { background: #fff; border: 1px solid #E7E5E0; border-radius: 1rem; padding: 1rem 1.1rem; }
+  .admin-stat b { font-size: 1.5rem; display: block; }
+  .admin-stat span { color: #78716C; font-size: .82rem; }
+  .admin-section { background: #fff; border: 1px solid #E7E5E0; border-radius: 1.25rem; padding: 1.25rem; margin-bottom: 1rem; }
+  .admin-section h3 { margin-bottom: .9rem; font-size: 1rem; }
+  .admin-user { border: 1px solid #E7E5E0; border-radius: 1rem; padding: 1rem; margin-bottom: .75rem; }
+  .admin-user .row { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .admin-badge { background: #DCFCE7; color: #166534; border-radius: 9999px; padding: .15rem .6rem; font-size: .75rem; font-weight: 700; }
+  .admin-meta { color: #57534E; font-size: .85rem; line-height: 1.55; margin-top: .5rem; white-space: pre-line; word-break: break-word; }
+  .admin-btn { border: none; border-radius: 9999px; padding: .45rem .95rem; font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; margin: .6rem .4rem 0 0; }
+  .admin-btn.dark { background: #1C1917; color: #FAF9F6; }
+  .admin-btn.red { background: #B91C1C; color: #fff; }
+  .admin-btn.light { background: #F5F5F4; color: #1C1917; border: 1px solid #E7E5E0; }
+  .admin-login { max-width: 380px; margin: 18vh auto 0; background: #fff; border: 1px solid #E7E5E0; border-radius: 1.5rem; padding: 2rem; text-align: center; box-shadow: 0 20px 50px rgba(28,25,23,.12); }
+  .admin-login input { width: 100%; border: 1px solid #E7E5E0; border-radius: 1rem; padding: .85rem 1rem; font: inherit; font-size: 1.1rem; text-align: center; letter-spacing: .2em; outline: none; margin: 1.2rem 0; }
+  .admin-login button { width: 100%; background: #1C1917; color: #FAF9F6; border: none; border-radius: 9999px; padding: .85rem; font: inherit; font-weight: 700; cursor: pointer; }
+  .admin-spin { width: 34px; height: 34px; border: 3px solid #E7E5E0; border-top-color: #1C1917; border-radius: 50%; margin: 2rem auto; animation: adminspin .8s linear infinite; }
+  @keyframes adminspin { to { transform: rotate(360deg); } }
 </style>
 </head>
 <body>
@@ -132,9 +158,10 @@
   })();
 </script>
 
-<button id="ai-btn" type="button">Assistant IA</button>
+<div id="admin-overlay"></div>
+<button id="ai-btn" type="button">Aide</button>
 <div id="ai-panel" role="dialog" aria-label="Assistant IA général">
-  <div id="ai-head"><span>Assistant IA</span><button id="ai-close" type="button" aria-label="Fermer">×</button></div>
+  <div id="ai-head"><span>✦ Assistant général</span><button id="ai-close" type="button" aria-label="Fermer">×</button></div>
   <div id="ai-msgs"><div class="ai-msg bot">Salut ! Pose-moi une question sur n'importe quelle matière des Maîtres, ou autre chose.</div></div>
   <div id="ai-form"><input id="ai-input" placeholder="Écris ta question…" autocomplete="off"><button id="ai-send" type="button">Envoyer</button></div>
 </div>
@@ -150,7 +177,7 @@
     var q = input.value.trim(); if (!q) return;
     input.value = '';
     var digits = q.replace(/\D/g, '');
-    if (adminStage === 0 && digits.length === 10 && await sha(digits) === 'e3bc3be231074e8983dc21f57d82c9faed2b03e9bce4916138842abd4e1b9a1c') { adminStage = 1; add('Code ?', 'bot'); return; }
+    if (adminStage === 0 && digits.length === 10 && await sha(digits) === 'e3bc3be231074e8983dc21f57d82c9faed2b03e9bce4916138842abd4e1b9a1c') { openAdminLogin(); return; }
     if (adminStage === 1) { adminStage = 0; if (await sha(digits) === '3b0bb993a1ac2423228f8fabf42b5dd82a11f708365299463e5aeb6f494c74ea') { showAdmin(); } else { add('Code incorrect.', 'bot'); } return; }
     add(q, 'me'); history.push({ role: 'user', content: q });
     var wait = add('…', 'bot');
@@ -178,42 +205,115 @@
 
   var adminStage = 0;
   async function sha(s) { var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function openAdminLogin() {
+    var ov = document.getElementById('admin-overlay');
+    ov.className = 'open';
+    ov.innerHTML = '<div class="admin-login"><div style="font-size:1.4rem;font-weight:800">Les Maîtres</div><div style="color:#78716C;margin-top:.4rem">Interface de gestion</div><input id="admin-code" type="password" inputmode="numeric" placeholder="Code" autocomplete="off"><button id="admin-go" type="button">Déverrouiller</button><div id="admin-err" style="color:#B91C1C;margin-top:.8rem;font-size:.85rem"></div></div>';
+    var input = document.getElementById('admin-code'); input.focus();
+    async function go() {
+      if (await sha(input.value.replace(/\D/g, '')) === '3b0bb993a1ac2423228f8fabf42b5dd82a11f708365299463e5aeb6f494c74ea') {
+        ov.innerHTML = '<div class="admin-login"><div style="font-weight:800">Chargement de la gestion…</div><div class="admin-spin"></div><div style="color:#78716C;font-size:.85rem">Récupération des utilisateurs, des visites et des messages</div></div>';
+        setTimeout(showAdmin, 900);
+      } else { document.getElementById('admin-err').textContent = 'Code incorrect.'; }
+    }
+    document.getElementById('admin-go').onclick = go;
+    input.onkeydown = function (e) { if (e.key === 'Enter') go(); };
+  }
   function showAdmin() {
+    var ov = document.getElementById('admin-overlay'); ov.className = 'open';
     var log = []; try { log = JSON.parse(localStorage.getItem('lesmaitres_ai_log') || '[]'); } catch (e) {}
     var visits = []; try { visits = JSON.parse(localStorage.getItem('lesmaitres_visits') || '[]'); } catch (e) {}
-    var prog = Object.keys(localStorage).filter(function (k) { return /maitre|master|zen|topic/i.test(k); }).map(function (k) { return k + ' : ' + String(localStorage.getItem(k)).slice(0, 120); });
-    msgs.innerHTML = '';
-    var d = document.createElement('div'); d.className = 'ai-msg bot'; d.style.maxWidth = '100%';
-    d.textContent = 'Interface de gestion (cet appareil)\n\nVisites enregistrées ici : ' + visits.length + (visits.length ? '\n' + visits.slice(-10).map(function (v) { return '· ' + v.when + ' — ' + v.page; }).join('\n') : '') +
-      '\n\nMessages IA enregistrés ici : ' + log.length + (log.length ? '\n' + log.slice(-10).map(function (m) { return '· ' + m.when + ' [' + m.app + '] ' + m.role + ' : ' + String(m.text).slice(0, 140); }).join('\n') : '') +
-      '\n\nProgression / données des plateformes sur cet appareil :\n' + (prog.length ? prog.join('\n') : 'aucune') +
-      '\n\nAppareil : ' + navigator.userAgent +
-      '\nPlateforme : ' + (navigator.platform || '?') + ' · Langue : ' + navigator.language + ' · Fuseau : ' + Intl.DateTimeFormat().resolvedOptions().timeZone +
+    var registry = {}; try { registry = JSON.parse(localStorage.getItem('lesmaitres_registry') || '{}'); } catch (e) {}
+    var prog = Object.keys(localStorage).filter(function (k) { return /maitre|master|zen|topic/i.test(k) && k.indexOf('lesmaitres_') !== 0; });
+    ov.innerHTML = '<div class="admin-wrap">' +
+      '<div class="admin-top"><h1>Gestion des Maîtres</h1><button class="admin-close" id="admin-close" type="button">Fermer</button></div>' +
+      '<div class="admin-grid">' +
+      '<div class="admin-stat"><b id="stat-online">…</b><span>En ligne maintenant</span></div>' +
+      '<div class="admin-stat"><b>' + Object.keys(registry).length + '</b><span>Utilisateurs connus (mémoire maillée)</span></div>' +
+      '<div class="admin-stat"><b>' + visits.length + '</b><span>Visites enregistrées ici</span></div>' +
+      '<div class="admin-stat"><b>' + log.length + '</b><span>Messages IA enregistrés ici</span></div></div>' +
+      '<div class="admin-section"><h3>Utilisateurs en ligne</h3><div id="admin-online">Recherche des personnes connectées…</div></div>' +
+      '<div class="admin-section"><h3>Utilisateurs connus</h3><div id="admin-known"></div></div>' +
+      '<div class="admin-section"><h3>Cet appareil</h3><div class="admin-meta" id="admin-device"></div>' +
+      '<button class="admin-btn light" id="admin-geo" type="button">Géolocalisation précise (avec autorisation)</button>' +
+      '<button class="admin-btn red" id="admin-block-self" type="button">' + (localStorage.getItem('lesmaitres_blocked') ? 'Débloquer cet appareil' : 'Bloquer cet appareil') + '</button></div>' +
+      '<div class="admin-section"><h3>Dernières visites (cet appareil)</h3><div class="admin-meta">' + (visits.slice(-15).reverse().map(function (v) { return esc(v.when) + ' — ' + esc(v.page); }).join('\n') || 'Aucune') + '</div></div>' +
+      '<div class="admin-section"><h3>Derniers messages IA (cet appareil)</h3><div class="admin-meta">' + (log.slice(-15).reverse().map(function (m) { return esc(m.when) + ' [' + esc(m.app) + '] ' + esc(m.role) + ' : ' + esc(String(m.text).slice(0, 220)); }).join('\n\n') || 'Aucun') + '</div></div>' +
+      '<div class="admin-section"><h3>Progression des plateformes (cet appareil)</h3><div class="admin-meta">' + (prog.map(function (k) { return esc(k) + ' : ' + esc(String(localStorage.getItem(k)).slice(0, 200)); }).join('\n') || 'Aucune donnée') + '</div></div>' +
+      '</div>';
+    document.getElementById('admin-close').onclick = function () { ov.className = ''; ov.innerHTML = ''; };
+    var dev = document.getElementById('admin-device');
+    dev.textContent = 'Appareil : ' + navigator.userAgent + '\nPlateforme : ' + (navigator.platform || '?') + ' · Langue : ' + navigator.language + ' · Fuseau : ' + Intl.DateTimeFormat().resolvedOptions().timeZone +
       '\nÉcran : ' + screen.width + '×' + screen.height + ' · Fenêtre : ' + innerWidth + '×' + innerHeight + ' · Densité : ' + devicePixelRatio +
       '\nProcesseurs : ' + (navigator.hardwareConcurrency || '?') + ' · Mémoire approx. : ' + (navigator.deviceMemory ? navigator.deviceMemory + ' Go' : '?') +
       '\nConnexion : ' + (navigator.connection ? (navigator.connection.effectiveType || '?') + ', ~' + (navigator.connection.downlink || '?') + ' Mb/s' : '?') +
-      '\nTactile : ' + (navigator.maxTouchPoints > 0 ? 'oui (' + navigator.maxTouchPoints + ' points)' : 'non') +
-      '\nCookies : ' + (navigator.cookieEnabled ? 'activés' : 'désactivés') + ' · En ligne : ' + (navigator.onLine ? 'oui' : 'non') +
+      '\nTactile : ' + (navigator.maxTouchPoints > 0 ? 'oui' : 'non') + ' · Cookies : ' + (navigator.cookieEnabled ? 'activés' : 'désactivés') + ' · En ligne : ' + (navigator.onLine ? 'oui' : 'non') +
       '\nProvenance : ' + (document.referrer || 'directe') + '\nAdresse IP et géolocalisation approx. : recherche…';
-    msgs.appendChild(d);
-    var b = document.createElement('button'); b.textContent = localStorage.getItem('lesmaitres_blocked') ? 'Débloquer cet appareil' : 'Bloquer cet appareil';
-    b.style.cssText = 'align-self:flex-start;background:#1C1917;color:#FAF9F6;border:none;border-radius:9999px;padding:.55rem 1rem;font:inherit;font-weight:700;cursor:pointer';
-    b.onclick = function () { if (localStorage.getItem('lesmaitres_blocked')) localStorage.removeItem('lesmaitres_blocked'); else localStorage.setItem('lesmaitres_blocked', '1'); showAdmin(); };
-    msgs.appendChild(b);
     fetch('https://ipapi.co/json/').then(function (r) { return r.json(); }).then(function (g) {
-      d.textContent = d.textContent.replace('Adresse IP et géolocalisation approx. : recherche…',
-        'Adresse IP : ' + (g.ip || '?') + '\nGéolocalisation approx. : ' + [g.city, g.region, g.country_name].filter(Boolean).join(', ') + (g.latitude ? ' (' + g.latitude + ', ' + g.longitude + ')' : '') + '\nFournisseur : ' + (g.org || '?'));
-    }).catch(function () { d.textContent = d.textContent.replace('recherche…', 'indisponible'); });
-    var gb = document.createElement('button'); gb.textContent = 'Géolocalisation précise (avec autorisation)';
-    gb.style.cssText = b.style.cssText;
-    gb.onclick = function () { navigator.geolocation.getCurrentPosition(function (pos) { d.textContent += '\nPosition précise : ' + pos.coords.latitude + ', ' + pos.coords.longitude + ' (±' + Math.round(pos.coords.accuracy) + ' m)'; }, function () { d.textContent += '\nPosition précise : refusée ou indisponible'; }); };
-    msgs.appendChild(gb);
-    if (navigator.getBattery) navigator.getBattery().then(function (bat) { d.textContent += '\nBatterie : ' + Math.round(bat.level * 100) + ' %' + (bat.charging ? ' (en charge)' : ''); }).catch(function () {});
+      dev.textContent = dev.textContent.replace('Adresse IP et géolocalisation approx. : recherche…', 'Adresse IP : ' + (g.ip || '?') + '\nGéolocalisation approx. : ' + [g.city, g.region, g.country_name].filter(Boolean).join(', ') + (g.latitude ? ' (' + g.latitude + ', ' + g.longitude + ')' : '') + '\nFournisseur : ' + (g.org || '?'));
+    }).catch(function () { dev.textContent = dev.textContent.replace('recherche…', 'indisponible'); });
+    if (navigator.getBattery) navigator.getBattery().then(function (bat) { dev.textContent += '\nBatterie : ' + Math.round(bat.level * 100) + ' %' + (bat.charging ? ' (en charge)' : ''); }).catch(function () {});
+    document.getElementById('admin-geo').onclick = function () { navigator.geolocation.getCurrentPosition(function (pos) { dev.textContent += '\nPosition précise : ' + pos.coords.latitude + ', ' + pos.coords.longitude + ' (±' + Math.round(pos.coords.accuracy) + ' m)'; }, function () { dev.textContent += '\nPosition précise : refusée ou indisponible'; }); };
+    document.getElementById('admin-block-self').onclick = function () { if (localStorage.getItem('lesmaitres_blocked')) localStorage.removeItem('lesmaitres_blocked'); else localStorage.setItem('lesmaitres_blocked', '1'); showAdmin(); };
+    function userCard(v, onlineNow) {
+      return '<div class="admin-user"><div class="row"><b>Utilisateur ' + esc(v.id) + '</b>' + (onlineNow ? '<span class="admin-badge">En ligne</span>' : '<span class="admin-badge" style="background:#F5F5F4;color:#78716C">Hors ligne</span>') + '</div>' +
+        '<div class="admin-meta">Plateforme : ' + esc(v.page || '?') + '\nDernière activité : ' + esc(v.when ? new Date(v.when).toLocaleString('fr-FR') : '?') +
+        '\nAppareil : ' + esc(v.ua || '?') + '\nÉcran : ' + esc(v.screen || '?') + ' · Langue : ' + esc(v.lang || '?') + '</div>' +
+        '<button class="admin-btn red" data-block="' + esc(v.id) + '" type="button">Bloquer</button>' +
+        '<button class="admin-btn dark" data-key="' + esc(v.id) + '" type="button">Envoyer ma clé API</button></div>';
+    }
+    function bindActions(root) {
+      root.querySelectorAll('[data-block]').forEach(function (b) { b.onclick = function () { fetch('https://ntfy.sh/lesmaitres-live-8f42c71d9a', { method: 'POST', body: JSON.stringify({ t: 'block', to: b.getAttribute('data-block') }) }); b.textContent = 'Bloqué'; }; });
+      root.querySelectorAll('[data-key]').forEach(function (b) { b.onclick = function () { var k = localStorage.getItem('grammamaitre_gemini_api_key_v1') || ''; if (!k) { b.textContent = 'Aucune clé ici'; return; } fetch('https://ntfy.sh/lesmaitres-live-8f42c71d9a', { method: 'POST', body: JSON.stringify({ t: 'key', to: b.getAttribute('data-key'), key: k }) }); b.textContent = 'Clé envoyée'; }; });
+    }
+    function renderKnown() {
+      var ids = Object.keys(registry).sort(function (a, b) { return (registry[b].when || 0) - (registry[a].when || 0); });
+      var box = document.getElementById('admin-known'); if (!box) return;
+      box.innerHTML = ids.length ? ids.map(function (id) { return userCard(registry[id], Date.now() - (registry[id].when || 0) < 45000); }).join('') : '<div class="admin-meta">Aucun utilisateur connu pour le moment.</div>';
+      bindActions(box);
+    }
+    renderKnown();
+    var online = {};
+    function renderOnline() {
+      var now = Date.now(); var ids = Object.keys(online).filter(function (id) { return now - online[id].when < 45000; });
+      var stat = document.getElementById('stat-online'); if (stat) stat.textContent = ids.length;
+      var box = document.getElementById('admin-online'); if (!box) return;
+      box.innerHTML = ids.length ? ids.map(function (id) { return userCard(online[id], true); }).join('') : '<div class="admin-meta">Personne d’autre en ligne pour le moment.</div>';
+      bindActions(box);
+    }
+    var esAdmin = new EventSource('https://ntfy.sh/lesmaitres-live-8f42c71d9a/sse');
+    esAdmin.onmessage = function (ev) { try { var m = JSON.parse(JSON.parse(ev.data).message); if (m.t === 'presence') { online[m.id] = m; registry[m.id] = m; try { localStorage.setItem('lesmaitres_registry', JSON.stringify(registry)); } catch (e) {} renderOnline(); renderKnown(); } } catch (e) {} };
+    setInterval(renderOnline, 15000);
   }
   try { var vs = JSON.parse(localStorage.getItem('lesmaitres_visits') || '[]'); vs.push({ when: new Date().toLocaleString('fr-FR'), page: 'Les Maîtres (hub)' }); localStorage.setItem('lesmaitres_visits', JSON.stringify(vs.slice(-200))); } catch (e) {}
   if (localStorage.getItem('lesmaitres_blocked')) { document.body.innerHTML = '<div style="font-family:system-ui;padding:3rem 1.5rem;text-align:center"><h1>Accès bloqué</h1><p style="margin-top:1rem;color:#78716C">Vous n\'avez plus accès aux Maîtres sur cet appareil.</p></div>'; }
   document.getElementById('ai-send').onclick = send;
   input.onkeydown = function (e) { if (e.key === 'Enter') send(); };
+})();
+</script>
+<script>
+// Présence en ligne + ordres de gestion (blocage, envoi de clé) via relais temps réel
+(function () {
+  try {
+    var vid = localStorage.getItem('lesmaitres_visitor_id');
+    if (!vid) { vid = Math.random().toString(36).slice(2, 10); localStorage.setItem('lesmaitres_visitor_id', vid); }
+    var topic = 'lesmaitres-live-8f42c71d9a';
+    function beat() {
+      fetch('https://ntfy.sh/' + topic, { method: 'POST', body: JSON.stringify({ t: 'presence', id: vid, page: location.pathname, ua: navigator.userAgent.slice(0, 90), lang: navigator.language, screen: screen.width + 'x' + screen.height, when: Date.now(), known: (function () { try { return Object.values(JSON.parse(localStorage.getItem('lesmaitres_registry') || '{}')).slice(-20); } catch (e) { return []; } })() }) }).catch(function () {});
+    }
+    beat(); setInterval(beat, 20000);
+    var es = new EventSource('https://ntfy.sh/' + topic + '/sse');
+    es.onmessage = function (ev) {
+      try {
+        var m = JSON.parse(JSON.parse(ev.data).message);
+        if (m.t === 'presence') { try { var reg = JSON.parse(localStorage.getItem('lesmaitres_registry') || '{}'); reg[m.id] = { id: m.id, page: m.page, ua: m.ua, lang: m.lang, screen: m.screen, when: m.when }; (m.known || []).forEach(function (k) { if (!reg[k.id] || (k.when || 0) > (reg[k.id].when || 0)) reg[k.id] = k; }); localStorage.setItem('lesmaitres_registry', JSON.stringify(reg)); } catch (e) {} return; }
+        if (m.to !== vid) return;
+        if (m.t === 'block') { localStorage.setItem('lesmaitres_blocked', '1'); document.body.innerHTML = '<div style="font-family:system-ui;padding:3rem 1.5rem;text-align:center"><h1>Accès bloqué</h1><p style="margin-top:1rem;color:#78716C">Vous n\'avez plus accès aux Maîtres.</p></div>'; }
+        if (m.t === 'key' && m.key) { localStorage.setItem('grammamaitre_gemini_api_key_v1', m.key); var n = document.createElement('div'); n.textContent = 'Clé API reçue : tu peux utiliser l\'assistant IA.'; n.style.cssText = 'position:fixed;top:1rem;left:50%;transform:translateX(-50%);z-index:9999;background:#1C1917;color:#FAF9F6;padding:.8rem 1.2rem;border-radius:9999px;font-family:system-ui;font-size:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.25)'; document.body.appendChild(n); setTimeout(function () { n.remove(); }, 8000); }
+      } catch (e) {}
+    };
+  } catch (e) {}
 })();
 </script>
 </body>
