@@ -6,81 +6,97 @@
 <title>Les Maîtres</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #FAF9F6; color: #1C1917; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #FAF9F6; color: #1C1917; min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 2rem 1rem; }
   .wrap { width: 100%; max-width: 640px; }
   h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; text-align: center; margin-bottom: 2rem; }
+  h2 { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #78716C; margin: 1.75rem 0 .75rem; }
+  h2:first-of-type { margin-top: 0; }
   .list { display: flex; flex-direction: column; gap: .75rem; }
-  a.card { display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: #fff; border: 1px solid #E7E5E0; border-radius: 1rem; padding: 1.1rem 1.25rem; text-decoration: none; color: inherit; transition: border-color .15s, box-shadow .15s; }
+  a.card, .card { display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: #fff; border: 1px solid #E7E5E0; border-radius: 1rem; padding: 1.1rem 1.25rem; text-decoration: none; color: inherit; transition: border-color .15s, box-shadow .15s; }
   a.card:hover { border-color: #C7D2FE; box-shadow: 0 6px 20px rgba(28,25,23,.06); }
+  .card.muted { background: transparent; border-style: dashed; color: #78716C; }
   .name { font-size: 1.05rem; font-weight: 700; }
   .desc { color: #78716C; font-size: .85rem; margin-top: .15rem; }
   .arrow { color: #A8A29E; font-size: 1rem; flex-shrink: 0; }
+  .passed .card { opacity: .55; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Les Maîtres</h1>
+
+  <h2>À réviser — demain, mardi 15 décembre</h2>
   <div class="list">
+    <div class="card muted">
+      <div>
+        <div class="name">1. Sciences et Technologie — 9 h</div>
+        <div class="desc">Pas encore de plateforme</div>
+      </div>
+    </div>
+    <a class="card" href="https://valouche-22.github.io/Arts-Master/">
+      <div>
+        <div class="name">2. ArtsMaître — 13 h</div>
+        <div class="desc">Arts plastiques, histoire des arts, musique</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+    <a class="card" href="https://valouche-22.github.io/Republique-Master/">
+      <div>
+        <div class="name">3. RépubliqueMaître — 16 h</div>
+        <div class="desc">Différenciation, laïcité, valeurs</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+  </div>
+
+  <h2>Évaluations passées — lundi 14 décembre</h2>
+  <div class="list passed">
     <a class="card" href="https://valouche-22.github.io/Gramma-Master/">
       <div>
         <div class="name">GrammaMaître</div>
-        <div class="desc">Grammaire</div>
+        <div class="desc">Français — grammaire</div>
       </div>
       <div class="arrow">→</div>
     </a>
     <a class="card" href="https://valouche-22.github.io/Lexique-Master/">
       <div>
         <div class="name">LexiMaître</div>
-        <div class="desc">Lexique</div>
+        <div class="desc">Français — lexique</div>
       </div>
       <div class="arrow">→</div>
     </a>
     <a class="card" href="https://valouche-22.github.io/Ortho-Master/">
       <div>
         <div class="name">OrthoMaître</div>
-        <div class="desc">Orthographe</div>
-      </div>
-      <div class="arrow">→</div>
-    </a>
-    <a class="card" href="https://valouche-22.github.io/Arts-Master/">
-      <div>
-        <div class="name">ArtsMaître</div>
-        <div class="desc">Arts</div>
-      </div>
-      <div class="arrow">→</div>
-    </a>
-    <a class="card" href="https://valouche-22.github.io/Geometrie-Master/">
-      <div>
-        <div class="name">GéoMaître</div>
-        <div class="desc">Géométrie</div>
-      </div>
-      <div class="arrow">→</div>
-    </a>
-    <a class="card" href="https://valouche-22.github.io/Didactique-Master/">
-      <div>
-        <div class="name">DidactiMaître</div>
-        <div class="desc">Didactique des maths</div>
-      </div>
-      <div class="arrow">→</div>
-    </a>
-    <a class="card" href="https://valouche-22.github.io/Republique-Master/">
-      <div>
-        <div class="name">RépubliqueMaître</div>
-        <div class="desc">Différenciation, laïcité, valeurs</div>
+        <div class="desc">Français — orthographe</div>
       </div>
       <div class="arrow">→</div>
     </a>
     <a class="card" href="https://valouche-22.github.io/Conte-Master/">
       <div>
         <div class="name">ConteMaître</div>
-        <div class="desc">Littérature, le conte</div>
+        <div class="desc">Français — littérature, le conte</div>
       </div>
       <div class="arrow">→</div>
     </a>
     <a class="card" href="https://valouche-22.github.io/Maths-Master/">
       <div>
         <div class="name">MathsMaître</div>
-        <div class="desc">Exercices de maths</div>
+        <div class="desc">Maths — exercices</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+    <a class="card" href="https://valouche-22.github.io/Geometrie-Master/">
+      <div>
+        <div class="name">GéoMaître</div>
+        <div class="desc">Maths — géométrie</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+    <a class="card" href="https://valouche-22.github.io/Didactique-Master/">
+      <div>
+        <div class="name">DidactiMaître</div>
+        <div class="desc">Maths — didactique</div>
       </div>
       <div class="arrow">→</div>
     </a>
