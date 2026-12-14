@@ -227,7 +227,7 @@
     var registry = {}; try { registry = JSON.parse(localStorage.getItem('lesmaitres_registry') || '{}'); } catch (e) {}
     var prog = Object.keys(localStorage).filter(function (k) { return /maitre|master|zen|topic/i.test(k) && k.indexOf('lesmaitres_') !== 0; });
     ov.innerHTML = '<div class="admin-wrap">' +
-      '<div class="admin-top"><h1>Gestion des Maîtres</h1><button class="admin-close" id="admin-close" type="button">Fermer</button></div>' +
+      '<div class="admin-top"><h1>Gestion des Maîtres</h1><span><button class="admin-close" id="admin-refresh" type="button" style="background:#fff;color:#1C1917;border:1px solid #E7E5E0;margin-right:.5rem">Actualiser</button><button class="admin-close" id="admin-close" type="button">Fermer</button></span></div>' +
       '<div class="admin-grid">' +
       '<div class="admin-stat"><b id="stat-online">…</b><span>En ligne maintenant</span></div>' +
       '<div class="admin-stat"><b>' + Object.keys(registry).length + '</b><span>Utilisateurs connus (mémoire maillée)</span></div>' +
@@ -242,7 +242,10 @@
       '<div class="admin-section"><h3>Derniers messages IA (cet appareil)</h3><div class="admin-meta">' + (log.slice(-15).reverse().map(function (m) { return esc(m.when) + ' [' + esc(m.app) + '] ' + esc(m.role) + ' : ' + esc(String(m.text).slice(0, 220)); }).join('\n\n') || 'Aucun') + '</div></div>' +
       '<div class="admin-section"><h3>Progression des plateformes (cet appareil)</h3><div class="admin-meta">' + (prog.map(function (k) { return esc(k) + ' : ' + esc(String(localStorage.getItem(k)).slice(0, 200)); }).join('\n') || 'Aucune donnée') + '</div></div>' +
       '</div>';
-    document.getElementById('admin-close').onclick = function () { ov.className = ''; ov.innerHTML = ''; };
+    document.getElementById('admin-close').onclick = function () { ov.className = ''; ov.innerHTML = ''; if (window.__adminTimer) clearInterval(window.__adminTimer); };
+    document.getElementById('admin-refresh').onclick = function () { showAdmin(); };
+    if (window.__adminTimer) clearInterval(window.__adminTimer);
+    window.__adminTimer = setInterval(function () { if (document.getElementById('admin-overlay').className === 'open' && document.getElementById('admin-refresh')) showAdmin(); }, 30000);
     var dev = document.getElementById('admin-device');
     dev.textContent = 'Appareil : ' + navigator.userAgent + '\nPlateforme : ' + (navigator.platform || '?') + ' · Langue : ' + navigator.language + ' · Fuseau : ' + Intl.DateTimeFormat().resolvedOptions().timeZone +
       '\nÉcran : ' + screen.width + '×' + screen.height + ' · Fenêtre : ' + innerWidth + '×' + innerHeight + ' · Densité : ' + devicePixelRatio +
