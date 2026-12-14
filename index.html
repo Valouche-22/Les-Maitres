@@ -26,23 +26,23 @@
   <h1>Les Maîtres</h1>
 
   <h2>À réviser</h2>
-  <div class="list">
-    <div class="card muted">
+  <div class="list" id="a-reviser">
+    <div class="card muted" data-until="2026-12-15T10:30:00+01:00">
       <div>
-        <div class="name">1. Sciences et Technologie — 9 h</div>
+        <div class="name">1. Sciences et Technologie</div>
         <div class="desc">Pas encore de plateforme</div>
       </div>
     </div>
-    <a class="card" href="https://valouche-22.github.io/Arts-Master/">
+    <a class="card" data-until="2026-12-15T14:30:00+01:00" href="https://valouche-22.github.io/Arts-Master/">
       <div>
-        <div class="name">2. ArtsMaître — 13 h</div>
+        <div class="name">2. ArtsMaître</div>
         <div class="desc">Arts plastiques, histoire des arts, musique</div>
       </div>
       <div class="arrow">→</div>
     </a>
-    <a class="card" href="https://valouche-22.github.io/Republique-Master/">
+    <a class="card" data-until="2026-12-15T17:00:00+01:00" href="https://valouche-22.github.io/Republique-Master/">
       <div>
-        <div class="name">3. RépubliqueMaître — 16 h</div>
+        <div class="name">3. RépubliqueMaître</div>
         <div class="desc">Différenciation, laïcité, valeurs</div>
       </div>
       <div class="arrow">→</div>
@@ -50,7 +50,7 @@
   </div>
 
   <h2>Évaluations passées</h2>
-  <div class="list passed">
+  <div class="list passed" id="passees">
     <a class="card" href="https://valouche-22.github.io/Gramma-Master/">
       <div>
         <div class="name">GrammaMaître</div>
@@ -102,5 +102,20 @@
     </a>
   </div>
 </div>
+<script>
+  // Bascule automatique : une évaluation passe dans « Évaluations passées » dès son heure de fin.
+  (function () {
+    var now = new Date();
+    var revise = document.getElementById('a-reviser');
+    var passees = document.getElementById('passees');
+    Array.prototype.slice.call(revise.querySelectorAll('[data-until]')).forEach(function (card) {
+      if (now >= new Date(card.getAttribute('data-until'))) {
+        card.classList.remove('muted');
+        passees.insertBefore(card, passees.children[window.__n=(window.__n||0)]); window.__n++;
+      }
+    });
+    if (!revise.children.length) revise.previousElementSibling.style.display = 'none';
+  })();
+</script>
 </body>
 </html>
