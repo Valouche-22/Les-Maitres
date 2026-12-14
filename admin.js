@@ -24,7 +24,7 @@
     var ov = document.getElementById('admin-overlay'); ov.className = 'open';
     var myId = localStorage.getItem('lesmaitres_visitor_id');
     var online = {};
-    var status = store('lesmaitres_admin_status', '{}');
+    var status = store('lesmaitres_admin_status_v2', '{}');
     ov.innerHTML = '<div class="admin-wrap">' +
       '<div class="admin-top"><h1>Gestion</h1><span><button class="admin-btn" id="admin-refresh" type="button">Actualiser</button> <button class="admin-btn dark" id="admin-close" type="button">Fermer</button></span></div>' +
       '<div id="admin-list">Recherche des appareils…</div></div>';
@@ -34,7 +34,7 @@
     window.__adminTimer = setInterval(function () { if (document.getElementById('admin-overlay').className === 'open') render(); }, 30000);
 
     function card(v, isOnline) {
-      var names = store('lesmaitres_names', '{}');
+      var names = store('lesmaitres_names_v2', '{}');
       var st = status[v.id] || {};
       var blocked = st.blocked != null ? st.blocked : !!v.blocked;
       var hasKey = st.hasKey != null ? st.hasKey : !!v.hasKey;
@@ -51,7 +51,7 @@
         '</div>';
     }
     function render() {
-      var registry = store('lesmaitres_registry', '{}');
+      var registry = store('lesmaitres_registry_v2', '{}');
       var now = Date.now();
       var onlineIds = Object.keys(online).filter(function (id) { return id !== myId && now - online[id].when < 45000; }).sort(function (a, b) { return online[b].when - online[a].when; });
       var pendingIds = Object.keys(status).filter(function (id) { return id !== myId && onlineIds.indexOf(id) < 0 && (status[id].blockPending || status[id].keyPending || status[id].blocked); });
@@ -63,23 +63,23 @@
         html += pendingIds.map(function (id) { return card(registry[id] || { id: id }, false); }).join('');
       }
       box.innerHTML = html;
-      box.querySelectorAll('[data-rename]').forEach(function (b) { b.onclick = function () { var inp = box.querySelector('[data-name="' + b.getAttribute('data-rename') + '"]'); var names = store('lesmaitres_names', '{}'); names[b.getAttribute('data-rename')] = inp.value.trim(); localStorage.setItem('lesmaitres_names', JSON.stringify(names)); render(); }; });
-      box.querySelectorAll('[data-block]').forEach(function (sw) { sw.onchange = function () { var id = sw.getAttribute('data-block'); status[id] = status[id] || {}; status[id].blocked = sw.checked; status[id].blockPending = true; localStorage.setItem('lesmaitres_admin_status', JSON.stringify(status)); send({ t: sw.checked ? 'block' : 'unblock', to: id }); render(); }; });
-      box.querySelectorAll('[data-key]').forEach(function (sw) { sw.onchange = function () { var id = sw.getAttribute('data-key'); status[id] = status[id] || {}; if (sw.checked) { var k = localStorage.getItem('grammamaitre_gemini_api_key_v1') || ''; if (!k) { sw.checked = false; alert('Aucune clé API sur cet appareil-ci à envoyer.'); return; } status[id].keyPending = 'envoi en attente…'; send({ t: 'key', to: id, key: k }); } else { status[id].keyPending = 'suppression en attente…'; send({ t: 'key-delete', to: id }); } localStorage.setItem('lesmaitres_admin_status', JSON.stringify(status)); render(); }; });
+      box.querySelectorAll('[data-rename]').forEach(function (b) { b.onclick = function () { var inp = box.querySelector('[data-name="' + b.getAttribute('data-rename') + '"]'); var names = store('lesmaitres_names_v2', '{}'); names[b.getAttribute('data-rename')] = inp.value.trim(); localStorage.setItem('lesmaitres_names_v2', JSON.stringify(names)); render(); }; });
+      box.querySelectorAll('[data-block]').forEach(function (sw) { sw.onchange = function () { var id = sw.getAttribute('data-block'); status[id] = status[id] || {}; status[id].blocked = sw.checked; status[id].blockPending = true; localStorage.setItem('lesmaitres_admin_status_v2', JSON.stringify(status)); send({ t: sw.checked ? 'block' : 'unblock', to: id }); render(); }; });
+      box.querySelectorAll('[data-key]').forEach(function (sw) { sw.onchange = function () { var id = sw.getAttribute('data-key'); status[id] = status[id] || {}; if (sw.checked) { var k = localStorage.getItem('grammamaitre_gemini_api_key_v1') || ''; if (!k) { sw.checked = false; alert('Aucune clé API sur cet appareil-ci à envoyer.'); return; } status[id].keyPending = 'envoi en attente…'; send({ t: 'key', to: id, key: k }); } else { status[id].keyPending = 'suppression en attente…'; send({ t: 'key-delete', to: id }); } localStorage.setItem('lesmaitres_admin_status_v2', JSON.stringify(status)); render(); }; });
     }
     render();
     var es = new EventSource('https://ntfy.sh/' + topic + '/sse');
     es.onmessage = function (ev) {
       try {
         var m = JSON.parse(JSON.parse(ev.data).message);
-        if (m.t === 'presence') { online[m.id] = m; if (status[m.id]) { status[m.id].hasKey = !!m.hasKey; status[m.id].blocked = !!m.blocked; localStorage.setItem('lesmaitres_admin_status', JSON.stringify(status)); } render(); }
+        if (m.t === 'presence') { online[m.id] = m; if (status[m.id]) { status[m.id].hasKey = !!m.hasKey; status[m.id].blocked = !!m.blocked; localStorage.setItem('lesmaitres_admin_status_v2', JSON.stringify(status)); } render(); }
         if (m.t === 'ack' && m.id !== myId) {
           status[m.id] = status[m.id] || {};
           if (m.what === 'block') { status[m.id].blocked = true; status[m.id].blockPending = false; }
           if (m.what === 'unblock') { status[m.id].blocked = false; status[m.id].blockPending = false; }
           if (m.what === 'key') { status[m.id].hasKey = true; status[m.id].keyPending = 'envoyée ✓'; }
           if (m.what === 'key-delete') { status[m.id].hasKey = false; status[m.id].keyPending = 'supprimée ✓'; }
-          localStorage.setItem('lesmaitres_admin_status', JSON.stringify(status)); render();
+          localStorage.setItem('lesmaitres_admin_status_v2', JSON.stringify(status)); render();
         }
       } catch (e) {}
     };
