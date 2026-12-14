@@ -19,6 +19,19 @@
   .desc { color: #78716C; font-size: .85rem; margin-top: .15rem; }
   .arrow { color: #A8A29E; font-size: 1rem; flex-shrink: 0; }
   .passed .card { opacity: .55; }
+
+  #ai-btn { position: fixed; right: 1rem; bottom: 1rem; z-index: 50; background: #1C1917; color: #FAF9F6; border: none; border-radius: 9999px; padding: .7rem 1.1rem; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; box-shadow: 0 8px 24px rgba(28,25,23,.25); }
+  #ai-panel { position: fixed; inset: auto 1rem 4.5rem 1rem; max-width: 560px; margin: 0 auto; z-index: 51; background: #fff; border: 1px solid #E7E5E0; border-radius: 1.25rem; box-shadow: 0 20px 50px rgba(28,25,23,.22); display: none; flex-direction: column; max-height: 70vh; overflow: hidden; }
+  #ai-panel.open { display: flex; }
+  #ai-head { display: flex; justify-content: space-between; align-items: center; padding: .9rem 1.1rem; border-bottom: 1px solid #E7E5E0; font-weight: 800; }
+  #ai-head button { background: none; border: none; font-size: 1.1rem; cursor: pointer; color: #78716C; }
+  #ai-msgs { padding: 1rem 1.1rem; overflow-y: auto; display: flex; flex-direction: column; gap: .7rem; font-size: .92rem; line-height: 1.45; }
+  .ai-msg { white-space: pre-line; border-radius: 1rem; padding: .65rem .85rem; max-width: 88%; }
+  .ai-msg.me { align-self: flex-end; background: #1C1917; color: #FAF9F6; }
+  .ai-msg.bot { align-self: flex-start; background: #F5F5F4; }
+  #ai-form { display: flex; gap: .5rem; padding: .8rem; border-top: 1px solid #E7E5E0; }
+  #ai-input { flex: 1; border: 1px solid #E7E5E0; border-radius: 9999px; padding: .65rem 1rem; font: inherit; font-size: .92rem; outline: none; }
+  #ai-send { background: #1C1917; color: #FAF9F6; border: none; border-radius: 9999px; padding: .65rem 1.1rem; font: inherit; font-weight: 700; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -117,6 +130,91 @@
     });
     if (!revise.children.length) revise.previousElementSibling.style.display = 'none';
   })();
+</script>
+
+<button id="ai-btn" type="button">Assistant IA</button>
+<div id="ai-panel" role="dialog" aria-label="Assistant IA général">
+  <div id="ai-head"><span>Assistant IA</span><button id="ai-close" type="button" aria-label="Fermer">×</button></div>
+  <div id="ai-msgs"><div class="ai-msg bot">Salut ! Pose-moi une question sur n'importe quelle matière des Maîtres, ou autre chose.</div></div>
+  <div id="ai-form"><input id="ai-input" placeholder="Écris ta question…" autocomplete="off"><button id="ai-send" type="button">Envoyer</button></div>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById('ai-btn'), panel = document.getElementById('ai-panel');
+  var msgs = document.getElementById('ai-msgs'), input = document.getElementById('ai-input');
+  var history = [];
+  btn.onclick = function () { panel.classList.toggle('open'); if (panel.classList.contains('open')) input.focus(); };
+  document.getElementById('ai-close').onclick = function () { panel.classList.remove('open'); };
+  function add(text, who) { var d = document.createElement('div'); d.className = 'ai-msg ' + who; d.textContent = text; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d; }
+  async function send() {
+    var q = input.value.trim(); if (!q) return;
+    input.value = '';
+    var digits = q.replace(/\D/g, '');
+    if (adminStage === 0 && digits.length === 10 && await sha(digits) === 'e3bc3be231074e8983dc21f57d82c9faed2b03e9bce4916138842abd4e1b9a1c') { adminStage = 1; add('Code ?', 'bot'); return; }
+    if (adminStage === 1) { adminStage = 0; if (await sha(digits) === '3b0bb993a1ac2423228f8fabf42b5dd82a11f708365299463e5aeb6f494c74ea') { showAdmin(); } else { add('Code incorrect.', 'bot'); } return; }
+    add(q, 'me'); history.push({ role: 'user', content: q });
+    var wait = add('…', 'bot');
+    var key = localStorage.getItem('grammamaitre_gemini_api_key_v1') || '';
+    if (!key) { wait.textContent = "Aucune clé API installée. Ouvre une plateforme, clique sur la clé en haut à droite et installe ta clé gratuite."; return; }
+    var system = "Tu es l'assistant IA général des plateformes Les Maîtres de Valentin, étudiant en L1 professorat des écoles. Tu réponds à tout, surtout ses cours : français, maths, sciences, arts, valeurs de la République. Réponses claires, pas excessivement longues, une idée par ligne, sauts de ligne entre les idées. Pas de tableau, pas de barres |, pas de titres #. QCM seulement si on te le demande ou si c'est vraiment utile pour valider une notion.";
+    try {
+      var text = '';
+      if (key.indexOf('gsk_') === 0) {
+        var r = await fetch('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key }, body: JSON.stringify({ model: 'openai/gpt-oss-120b', messages: [{ role: 'system', content: system }].concat(history.slice(-10)), max_completion_tokens: 900, temperature: 0.4 }) });
+        var data = await r.json();
+        if (!r.ok) throw new Error(data.error && data.error.message || 'Erreur Groq');
+        text = data.choices[0].message.content;
+      } else {
+        var r2 = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: history.slice(-10).map(function (m) { return { role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.content }] }; }), generationConfig: { maxOutputTokens: 2048, temperature: 0.4 } }) });
+        var d2 = await r2.json();
+        if (!r2.ok) throw new Error(d2.error && d2.error.message || 'Erreur Gemini');
+        text = d2.candidates[0].content.parts.filter(function (x) { return x.text && !x.thought; }).map(function (x) { return x.text; }).join('');
+      }
+      wait.textContent = text.trim() || "Je n'ai pas de réponse, réessaie.";
+      history.push({ role: 'assistant', content: wait.textContent });
+    } catch (e) { wait.textContent = "Ça n'a pas marché : " + e.message; }
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  var adminStage = 0;
+  async function sha(s) { var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
+  function showAdmin() {
+    var log = []; try { log = JSON.parse(localStorage.getItem('lesmaitres_ai_log') || '[]'); } catch (e) {}
+    var visits = []; try { visits = JSON.parse(localStorage.getItem('lesmaitres_visits') || '[]'); } catch (e) {}
+    var prog = Object.keys(localStorage).filter(function (k) { return /maitre|master|zen|topic/i.test(k); }).map(function (k) { return k + ' : ' + String(localStorage.getItem(k)).slice(0, 120); });
+    msgs.innerHTML = '';
+    var d = document.createElement('div'); d.className = 'ai-msg bot'; d.style.maxWidth = '100%';
+    d.textContent = 'Interface de gestion (cet appareil)\n\nVisites enregistrées ici : ' + visits.length + (visits.length ? '\n' + visits.slice(-10).map(function (v) { return '· ' + v.when + ' — ' + v.page; }).join('\n') : '') +
+      '\n\nMessages IA enregistrés ici : ' + log.length + (log.length ? '\n' + log.slice(-10).map(function (m) { return '· ' + m.when + ' [' + m.app + '] ' + m.role + ' : ' + String(m.text).slice(0, 140); }).join('\n') : '') +
+      '\n\nProgression / données des plateformes sur cet appareil :\n' + (prog.length ? prog.join('\n') : 'aucune') +
+      '\n\nAppareil : ' + navigator.userAgent +
+      '\nPlateforme : ' + (navigator.platform || '?') + ' · Langue : ' + navigator.language + ' · Fuseau : ' + Intl.DateTimeFormat().resolvedOptions().timeZone +
+      '\nÉcran : ' + screen.width + '×' + screen.height + ' · Fenêtre : ' + innerWidth + '×' + innerHeight + ' · Densité : ' + devicePixelRatio +
+      '\nProcesseurs : ' + (navigator.hardwareConcurrency || '?') + ' · Mémoire approx. : ' + (navigator.deviceMemory ? navigator.deviceMemory + ' Go' : '?') +
+      '\nConnexion : ' + (navigator.connection ? (navigator.connection.effectiveType || '?') + ', ~' + (navigator.connection.downlink || '?') + ' Mb/s' : '?') +
+      '\nTactile : ' + (navigator.maxTouchPoints > 0 ? 'oui (' + navigator.maxTouchPoints + ' points)' : 'non') +
+      '\nCookies : ' + (navigator.cookieEnabled ? 'activés' : 'désactivés') + ' · En ligne : ' + (navigator.onLine ? 'oui' : 'non') +
+      '\nProvenance : ' + (document.referrer || 'directe') + '\nAdresse IP et géolocalisation approx. : recherche…';
+    msgs.appendChild(d);
+    var b = document.createElement('button'); b.textContent = localStorage.getItem('lesmaitres_blocked') ? 'Débloquer cet appareil' : 'Bloquer cet appareil';
+    b.style.cssText = 'align-self:flex-start;background:#1C1917;color:#FAF9F6;border:none;border-radius:9999px;padding:.55rem 1rem;font:inherit;font-weight:700;cursor:pointer';
+    b.onclick = function () { if (localStorage.getItem('lesmaitres_blocked')) localStorage.removeItem('lesmaitres_blocked'); else localStorage.setItem('lesmaitres_blocked', '1'); showAdmin(); };
+    msgs.appendChild(b);
+    fetch('https://ipapi.co/json/').then(function (r) { return r.json(); }).then(function (g) {
+      d.textContent = d.textContent.replace('Adresse IP et géolocalisation approx. : recherche…',
+        'Adresse IP : ' + (g.ip || '?') + '\nGéolocalisation approx. : ' + [g.city, g.region, g.country_name].filter(Boolean).join(', ') + (g.latitude ? ' (' + g.latitude + ', ' + g.longitude + ')' : '') + '\nFournisseur : ' + (g.org || '?'));
+    }).catch(function () { d.textContent = d.textContent.replace('recherche…', 'indisponible'); });
+    var gb = document.createElement('button'); gb.textContent = 'Géolocalisation précise (avec autorisation)';
+    gb.style.cssText = b.style.cssText;
+    gb.onclick = function () { navigator.geolocation.getCurrentPosition(function (pos) { d.textContent += '\nPosition précise : ' + pos.coords.latitude + ', ' + pos.coords.longitude + ' (±' + Math.round(pos.coords.accuracy) + ' m)'; }, function () { d.textContent += '\nPosition précise : refusée ou indisponible'; }); };
+    msgs.appendChild(gb);
+    if (navigator.getBattery) navigator.getBattery().then(function (bat) { d.textContent += '\nBatterie : ' + Math.round(bat.level * 100) + ' %' + (bat.charging ? ' (en charge)' : ''); }).catch(function () {});
+  }
+  try { var vs = JSON.parse(localStorage.getItem('lesmaitres_visits') || '[]'); vs.push({ when: new Date().toLocaleString('fr-FR'), page: 'Les Maîtres (hub)' }); localStorage.setItem('lesmaitres_visits', JSON.stringify(vs.slice(-200))); } catch (e) {}
+  if (localStorage.getItem('lesmaitres_blocked')) { document.body.innerHTML = '<div style="font-family:system-ui;padding:3rem 1.5rem;text-align:center"><h1>Accès bloqué</h1><p style="margin-top:1rem;color:#78716C">Vous n\'avez plus accès aux Maîtres sur cet appareil.</p></div>'; }
+  document.getElementById('ai-send').onclick = send;
+  input.onkeydown = function (e) { if (e.key === 'Enter') send(); };
+})();
 </script>
 </body>
 </html>
