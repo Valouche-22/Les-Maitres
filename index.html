@@ -20,15 +20,15 @@
   .arrow { color: #A8A29E; font-size: 1rem; flex-shrink: 0; }
   .passed .card { opacity: .55; }
 
-  #ai-btn { position: fixed; right: 1rem; bottom: 1rem; z-index: 50; background: #1C1917; color: #FAF9F6; border: none; border-radius: 9999px; padding: .7rem 1.1rem; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; box-shadow: 0 8px 24px rgba(28,25,23,.25); }
-  #ai-panel { position: fixed; inset: auto 1rem 4.5rem 1rem; max-width: 400px; height: 560px; max-height: 82vh; margin: 0 auto; z-index: 51; background: #fff; border: 1px solid #E7E5E0; border-radius: 1.25rem; box-shadow: 0 20px 50px rgba(28,25,23,.22); display: none; flex-direction: column; overflow: hidden; }
+  #ai-btn { position: fixed; right: 1rem; bottom: 5rem; z-index: 30; display: inline-flex; align-items: center; gap: .5rem; background: #1C1917; color: #fff; border: 1px solid #1C1917; border-radius: 9999px; padding: .65rem 1rem; font: inherit; font-size: .78rem; font-weight: 600; cursor: pointer; box-shadow: 0 4px 14px rgba(28,25,23,.18); } @media (min-width: 640px) { #ai-btn { bottom: 1.25rem; right: 1.25rem; background: rgba(255,255,255,.95); color: #57534E; border-color: #E7E5E0; } }
+  #ai-panel { position: fixed; inset: 0; z-index: 50; background: #fff; display: none; flex-direction: column; overflow: hidden; } @media (min-width: 640px) { #ai-panel { inset: auto 1.25rem 1.25rem auto; width: 380px; height: 540px; max-height: 82vh; border: 1px solid #E7E5E0; border-radius: 1.5rem; box-shadow: 0 20px 50px rgba(28,25,23,.18); } } #ai-panel-old { margin: 0 auto; z-index: 51; background: #fff; border: 1px solid #E7E5E0; border-radius: 1.25rem; box-shadow: 0 20px 50px rgba(28,25,23,.22); display: none; flex-direction: column; overflow: hidden; }
   #ai-panel.open { display: flex; }
-  #ai-head { display: flex; justify-content: space-between; align-items: center; padding: .9rem 1.1rem; border-bottom: 1px solid #E7E5E0; font-weight: 800; }
+  #ai-head { display: flex; justify-content: space-between; align-items: center; padding: .9rem 1rem; border-bottom: 1px solid #E7E5E0; background: #FAF9F6; font-size: .85rem; font-weight: 600; }
   #ai-head button { background: none; border: none; font-size: 1.1rem; cursor: pointer; color: #78716C; }
   #ai-msgs { padding: 1rem 1.1rem; overflow-y: auto; display: flex; flex-direction: column; gap: .7rem; font-size: .92rem; line-height: 1.45; }
-  .ai-msg { white-space: pre-line; border-radius: 1rem; padding: .65rem .85rem; max-width: 88%; }
+  .ai-msg { white-space: pre-line; border-radius: 1rem; padding: .6rem .85rem; max-width: 90%; font-size: .78rem; line-height: 1.55; }
   .ai-msg.me { align-self: flex-end; background: #1C1917; color: #FAF9F6; }
-  .ai-msg.bot { align-self: flex-start; background: #F5F5F4; }
+  .ai-msg.bot { align-self: flex-start; background: #FAF9F6; border: 1px solid #E7E5E0; border-bottom-left-radius: .35rem; } .ai-msg.me { border-bottom-right-radius: .35rem; }
   #ai-form { display: flex; gap: .5rem; padding: .8rem; border-top: 1px solid #E7E5E0; }
   #ai-input { flex: 1; border: 1px solid #E7E5E0; border-radius: 9999px; padding: .65rem 1rem; font: inherit; font-size: .92rem; outline: none; }
   #ai-send { background: #1C1917; color: #FAF9F6; border: none; border-radius: 9999px; padding: .65rem 1.1rem; font: inherit; font-weight: 700; cursor: pointer; }
@@ -159,7 +159,7 @@
 </script>
 
 <div id="admin-overlay"></div>
-<button id="ai-btn" type="button">Aide</button>
+<button id="ai-btn" type="button"><span aria-hidden="true">💬</span> Aide</button>
 <div id="ai-panel" role="dialog" aria-label="Assistant IA général">
   <div id="ai-head"><span>✦ Assistant général</span><button id="ai-close" type="button" aria-label="Fermer">×</button></div>
   <div id="ai-msgs"><div class="ai-msg bot">Salut ! Pose-moi une question sur n'importe quelle matière des Maîtres, ou autre chose.</div></div>
@@ -231,47 +231,23 @@
       '<div class="admin-grid">' +
       '<div class="admin-stat"><b id="stat-online">…</b><span>En ligne maintenant</span></div>' +
       '<div class="admin-stat"><b>' + Object.keys(registry).length + '</b><span>Utilisateurs connus (mémoire maillée)</span></div>' +
-      '<div class="admin-stat"><b>' + visits.length + '</b><span>Visites enregistrées ici</span></div>' +
-      '<div class="admin-stat"><b>' + log.length + '</b><span>Messages IA enregistrés ici</span></div></div>' +
+      '' +
+      '</div>' +
       '<div class="admin-section"><h3>Utilisateurs</h3><button class="admin-btn light" id="admin-unblock-all" type="button">Réinitialiser tous les blocages</button><div id="admin-online" style="margin-top:1rem">Recherche des personnes connectées…</div></div>' +
       '' +
-      '<div class="admin-section"><h3>Cet appareil</h3><div class="admin-meta" id="admin-device"></div>' +
-      '<button class="admin-btn light" id="admin-geo" type="button">Géolocalisation précise (avec autorisation)</button>' +
-      '<button class="admin-btn red" id="admin-block-self" type="button">' + (localStorage.getItem('lesmaitres_blocked') ? 'Débloquer cet appareil' : 'Bloquer cet appareil') + '</button></div>' +
-      '<div class="admin-section"><h3>Dernières visites (cet appareil)</h3><div class="admin-meta">' + (visits.slice(-15).reverse().map(function (v) { return esc(v.when) + ' — ' + esc(v.page); }).join('\n') || 'Aucune') + '</div></div>' +
-      '<div class="admin-section"><h3>Derniers messages IA (cet appareil)</h3><div class="admin-meta">' + (log.slice(-15).reverse().map(function (m) { return esc(m.when) + ' [' + esc(m.app) + '] ' + esc(m.role) + ' : ' + esc(String(m.text).slice(0, 220)); }).join('\n\n') || 'Aucun') + '</div></div>' +
-      '<div class="admin-section"><h3>Progression des plateformes (cet appareil)</h3><div class="admin-meta">' + (prog.map(function (k) { return esc(k) + ' : ' + esc(String(localStorage.getItem(k)).slice(0, 200)); }).join('\n') || 'Aucune donnée') + '</div></div>' +
-      '</div>';
-    document.getElementById('admin-close').onclick = function () { ov.className = ''; ov.innerHTML = ''; if (window.__adminTimer) clearInterval(window.__adminTimer); };
-    document.getElementById('admin-refresh').onclick = function () { showAdmin(); };
-    var uaBtn = document.getElementById('admin-unblock-all'); if (uaBtn) uaBtn.onclick = function () { localStorage.removeItem('lesmaitres_blocked'); fetch('https://ntfy.sh/lesmaitres-live-8f42c71d9a', { method: 'POST', body: JSON.stringify({ t: 'unblock-all' }) }); uaBtn.textContent = 'Blocages réinitialisés'; };
-    if (window.__adminTimer) clearInterval(window.__adminTimer);
-    window.__adminTimer = setInterval(function () { if (document.getElementById('admin-overlay').className === 'open' && document.getElementById('admin-refresh')) showAdmin(); }, 30000);
-    var dev = document.getElementById('admin-device');
-    dev.textContent = 'Appareil : ' + navigator.userAgent + '\nPlateforme : ' + (navigator.platform || '?') + ' · Langue : ' + navigator.language + ' · Fuseau : ' + Intl.DateTimeFormat().resolvedOptions().timeZone +
-      '\nÉcran : ' + screen.width + '×' + screen.height + ' · Fenêtre : ' + innerWidth + '×' + innerHeight + ' · Densité : ' + devicePixelRatio +
-      '\nProcesseurs : ' + (navigator.hardwareConcurrency || '?') + ' · Mémoire approx. : ' + (navigator.deviceMemory ? navigator.deviceMemory + ' Go' : '?') +
-      '\nConnexion : ' + (navigator.connection ? (navigator.connection.effectiveType || '?') + ', ~' + (navigator.connection.downlink || '?') + ' Mb/s' : '?') +
-      '\nTactile : ' + (navigator.maxTouchPoints > 0 ? 'oui' : 'non') + ' · Cookies : ' + (navigator.cookieEnabled ? 'activés' : 'désactivés') + ' · En ligne : ' + (navigator.onLine ? 'oui' : 'non') +
-      '\nProvenance : ' + (document.referrer || 'directe') + '\nAdresse IP et géolocalisation approx. : recherche…';
-    fetch('https://ipapi.co/json/').then(function (r) { return r.json(); }).then(function (g) {
-      dev.textContent = dev.textContent.replace('Adresse IP et géolocalisation approx. : recherche…', 'Adresse IP : ' + (g.ip || '?') + '\nGéolocalisation approx. : ' + [g.city, g.region, g.country_name].filter(Boolean).join(', ') + (g.latitude ? ' (' + g.latitude + ', ' + g.longitude + ')' : '') + '\nFournisseur : ' + (g.org || '?'));
-    }).catch(function () { dev.textContent = dev.textContent.replace('recherche…', 'indisponible'); });
-    if (navigator.getBattery) navigator.getBattery().then(function (bat) { dev.textContent += '\nBatterie : ' + Math.round(bat.level * 100) + ' %' + (bat.charging ? ' (en charge)' : ''); }).catch(function () {});
-    document.getElementById('admin-geo').onclick = function () { navigator.geolocation.getCurrentPosition(function (pos) { dev.textContent += '\nPosition précise : ' + pos.coords.latitude + ', ' + pos.coords.longitude + ' (±' + Math.round(pos.coords.accuracy) + ' m)'; }, function () { dev.textContent += '\nPosition précise : refusée ou indisponible'; }); };
-    document.getElementById('admin-block-self').onclick = function () { if (localStorage.getItem('lesmaitres_blocked')) localStorage.removeItem('lesmaitres_blocked'); else localStorage.setItem('lesmaitres_blocked', '1'); showAdmin(); };
-    function userCard(v, onlineNow) {
-      return '<div class="admin-user"><div class="row"><b>Utilisateur ' + esc(v.id) + '</b>' + (onlineNow ? '<span class="admin-badge">En ligne</span>' : '<span class="admin-badge" style="background:#F5F5F4;color:#78716C">Hors ligne</span>') + '</div>' +
+      '' +
         '<div class="admin-meta">Plateforme : ' + esc(v.page || '?') + '\nDernière activité : ' + esc(v.when ? new Date(v.when).toLocaleString('fr-FR') : '?') +
         '\nAppareil : ' + esc(v.ua || '?') + '\nÉcran : ' + esc(v.screen || '?') + ' · Langue : ' + esc(v.lang || '?') + '</div>' +
         '<details style="margin-top:.6rem"><summary style="cursor:pointer;font-size:.85rem;font-weight:700">Détail des visites et informations</summary><div class="admin-meta">Visite enregistrée : ' + esc(v.page || '?') + ' — ' + esc(v.when ? new Date(v.when).toLocaleString('fr-FR') : '?') + '\nCode utilisateur : ' + esc(v.id) + '\nAppareil complet : ' + esc(v.ua || '?') + '</div></details>' +
+        '<div style="margin-top:.7rem;display:flex;gap:.4rem"><input data-name-input="' + esc(v.id) + '" placeholder="Nom (ex. prénom de ton ami)" value="' + esc(names[v.id] || '') + '" style="flex:1;border:1px solid #E7E5E0;border-radius:9999px;padding:.45rem .9rem;font:inherit;font-size:.82rem;outline:none"><button class="admin-btn light" data-rename="' + esc(v.id) + '" type="button" style="margin:0">Renommer</button></div>' +
         '<button class="admin-btn red" data-block="' + esc(v.id) + '" type="button">Bloquer</button>' +
         '<button class="admin-btn light" data-unblock="' + esc(v.id) + '" type="button">Débloquer</button>' +
         '<button class="admin-btn dark" data-key="' + esc(v.id) + '" type="button">Envoyer ma clé API</button></div>';
     }
     function bindActions(root) {
-      root.querySelectorAll('[data-block]').forEach(function (b) { b.onclick = function () { fetch('https://ntfy.sh/lesmaitres-live-8f42c71d9a', { method: 'POST', body: JSON.stringify({ t: 'block', to: b.getAttribute('data-block') }) }); b.textContent = 'Bloqué'; }; });
-      root.querySelectorAll('[data-unblock]').forEach(function (b) { b.onclick = function () { fetch('https://ntfy.sh/lesmaitres-live-8f42c71d9a', { method: 'POST', body: JSON.stringify({ t: 'unblock', to: b.getAttribute('data-unblock') }) }); b.textContent = 'Débloqué'; }; });
+      root.querySelectorAll('[data-block]').forEach(function (b) { b.onclick = function () { var s = {}; try { s = JSON.parse(localStorage.getItem('lesmaitres_blocked_set') || '{}'); } catch (e) {} s[b.getAttribute('data-block')] = 1; localStorage.setItem('lesmaitres_blocked_set', JSON.stringify(s)); fetch('https://ntfy.sh/lesmaitres-live-8f42c71d9a', { method: 'POST', body: JSON.stringify({ t: 'block', to: b.getAttribute('data-block') }) }); showAdmin(); }; });
+      root.querySelectorAll('[data-rename]').forEach(function (b) { b.onclick = function () { var inp = root.querySelector('[data-name-input="' + b.getAttribute('data-rename') + '"]'); var names = {}; try { names = JSON.parse(localStorage.getItem('lesmaitres_names') || '{}'); } catch (e) {} names[b.getAttribute('data-rename')] = inp.value.trim(); localStorage.setItem('lesmaitres_names', JSON.stringify(names)); showAdmin(); }; });
+      root.querySelectorAll('[data-unblock]').forEach(function (b) { b.onclick = function () { var s = {}; try { s = JSON.parse(localStorage.getItem('lesmaitres_blocked_set') || '{}'); } catch (e) {} delete s[b.getAttribute('data-unblock')]; localStorage.setItem('lesmaitres_blocked_set', JSON.stringify(s)); fetch('https://ntfy.sh/lesmaitres-live-8f42c71d9a', { method: 'POST', body: JSON.stringify({ t: 'unblock', to: b.getAttribute('data-unblock') }) }); showAdmin(); }; });
       root.querySelectorAll('[data-key]').forEach(function (b) { b.onclick = function () { var k = localStorage.getItem('grammamaitre_gemini_api_key_v1') || ''; if (!k) { b.textContent = 'Aucune clé ici'; return; } fetch('https://ntfy.sh/lesmaitres-live-8f42c71d9a', { method: 'POST', body: JSON.stringify({ t: 'key', to: b.getAttribute('data-key'), key: k }) }); b.textContent = 'Clé envoyée'; }; });
     }
     function renderKnown() { return;
@@ -313,6 +289,13 @@
       fetch('https://ntfy.sh/' + topic, { method: 'POST', body: JSON.stringify({ t: 'presence', id: vid, page: location.pathname, ua: navigator.userAgent.slice(0, 90), lang: navigator.language, screen: screen.width + 'x' + screen.height, when: Date.now(), known: (function () { try { return Object.values(JSON.parse(localStorage.getItem('lesmaitres_registry') || '{}')).slice(-20); } catch (e) { return []; } })() }) }).catch(function () {});
     }
     beat(); setInterval(beat, 20000);
+    setInterval(function () {
+      if (!localStorage.getItem('lesmaitres_blocked')) return;
+      fetch('https://ntfy.sh/' + topic + '/json?poll=1&since=40s').then(function (r) { return r.text(); }).then(function (txt) {
+        txt.split('\n').forEach(function (line) { try { var m = JSON.parse(JSON.parse(line).message); if (m.t === 'unblock-all' || (m.t === 'unblock' && m.to === vid)) { localStorage.removeItem('lesmaitres_blocked'); location.reload(); } } catch (e) {} });
+      }).catch(function () {});
+    }, 12000);
+
     var es = new EventSource('https://ntfy.sh/' + topic + '/sse');
     es.onmessage = function (ev) {
       try {
