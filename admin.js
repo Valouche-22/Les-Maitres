@@ -52,11 +52,17 @@
     }
     function render() {
       var registry = store('lesmaitres_registry', '{}');
-      var all = {}; Object.keys(registry).forEach(function (id) { all[id] = registry[id]; });
-      Object.keys(online).forEach(function (id) { all[id] = online[id]; });
-      var ids = Object.keys(all).filter(function (id) { return id !== myId; }).sort(function (a, b) { return (all[b].when || 0) - (all[a].when || 0); });
+      var now = Date.now();
+      var onlineIds = Object.keys(online).filter(function (id) { return id !== myId && now - online[id].when < 45000; }).sort(function (a, b) { return online[b].when - online[a].when; });
+      var pendingIds = Object.keys(status).filter(function (id) { return id !== myId && onlineIds.indexOf(id) < 0 && (status[id].blockPending || status[id].keyPending || status[id].blocked); });
       var box = document.getElementById('admin-list'); if (!box) return;
-      box.innerHTML = ids.length ? ids.map(function (id) { return card(all[id], !!online[id] && Date.now() - online[id].when < 45000); }).join('') : '<div class="admin-user"><div class="meta">Aucun autre appareil pour le moment. Ouvre un site des Maîtres sur un autre téléphone ou ordinateur, il apparaîtra ici.</div></div>';
+      var html = '<h2 style="font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:#78716C;margin:0 0 .75rem">Appareils connectés maintenant</h2>';
+      html += onlineIds.length ? onlineIds.map(function (id) { return card(online[id], true); }).join('') : '<div class="admin-user"><div class="meta">Aucun autre appareil connecté en ce moment.</div></div>';
+      if (pendingIds.length) {
+        html += '<h2 style="font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:#78716C;margin:1.75rem 0 .75rem">En attente / bloqués</h2>';
+        html += pendingIds.map(function (id) { return card(registry[id] || { id: id }, false); }).join('');
+      }
+      box.innerHTML = html;
       box.querySelectorAll('[data-rename]').forEach(function (b) { b.onclick = function () { var inp = box.querySelector('[data-name="' + b.getAttribute('data-rename') + '"]'); var names = store('lesmaitres_names', '{}'); names[b.getAttribute('data-rename')] = inp.value.trim(); localStorage.setItem('lesmaitres_names', JSON.stringify(names)); render(); }; });
       box.querySelectorAll('[data-block]').forEach(function (sw) { sw.onchange = function () { var id = sw.getAttribute('data-block'); status[id] = status[id] || {}; status[id].blocked = sw.checked; status[id].blockPending = true; localStorage.setItem('lesmaitres_admin_status', JSON.stringify(status)); send({ t: sw.checked ? 'block' : 'unblock', to: id }); render(); }; });
       box.querySelectorAll('[data-key]').forEach(function (sw) { sw.onchange = function () { var id = sw.getAttribute('data-key'); status[id] = status[id] || {}; if (sw.checked) { var k = localStorage.getItem('grammamaitre_gemini_api_key_v1') || ''; if (!k) { sw.checked = false; alert('Aucune clé API sur cet appareil-ci à envoyer.'); return; } status[id].keyPending = 'envoi en attente…'; send({ t: 'key', to: id, key: k }); } else { status[id].keyPending = 'suppression en attente…'; send({ t: 'key-delete', to: id }); } localStorage.setItem('lesmaitres_admin_status', JSON.stringify(status)); render(); }; });
