@@ -1,86 +1,341 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Les Maîtres</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #FAF9F6; color: #1C1917; min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 2rem 1rem; }
-  .wrap { width: 100%; max-width: 640px; }
-  h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; text-align: center; margin-bottom: 2rem; }
-  h2 { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #78716C; margin: 1.75rem 0 .75rem; }
-  .list { display: flex; flex-direction: column; gap: .75rem; }
-  a.card { display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: #fff; border: 1px solid #E7E5E0; border-radius: 1rem; padding: 1.1rem 1.25rem; text-decoration: none; color: inherit; }
-  a.card:hover { border-color: #C7D2FE; box-shadow: 0 6px 20px rgba(28,25,23,.06); }
-  .name { font-size: 1.05rem; font-weight: 700; }
-  .desc { color: #78716C; font-size: .85rem; margin-top: .15rem; }
-  .arrow { color: #A8A29E; }
-  .passed .card { opacity: .55; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les Maîtres</title>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --border: #E7E5E0;
+      --text: #1C1917;
+      --muted: #78716C;
+      --accent: #C7D2FE;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body {
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: clamp(3.5rem, 12vh, 7rem) 1.25rem 4.5rem;
+    }
+    .container { width: 100%; max-width: 700px; margin: 0 auto; }
+    header { margin-bottom: 2.5rem; }
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.35rem);
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--text);
+    }
+    a, button { -webkit-tap-highlight-color: transparent; }
+    .featured-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      width: 100%;
+      padding: 2rem 2.15rem;
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 150ms ease;
+    }
+    .featured-card:hover, .featured-card:active { border-color: var(--accent); }
+    .featured-card:focus-visible, .secondary-card:focus-visible, .archive-toggle:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 3px;
+    }
+    .featured-content { min-width: 0; }
+    .featured-title {
+      font-size: clamp(1.35rem, 3vw, 1.65rem);
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+    .featured-desc { font-size: 0.975rem; color: var(--muted); }
+    .featured-action {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1;
+      transition: opacity 150ms ease;
+    }
+    .featured-action svg { transition: transform 150ms ease; }
+    .featured-card:hover .featured-action svg { transform: translateX(2px); }
+    .archive-section { margin-top: clamp(3rem, 8vh, 4.5rem); }
+    .archive-header { display: flex; align-items: center; gap: 1rem; }
+    .archive-header::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--border);
+    }
+    .archive-toggle {
+      appearance: none;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.55rem 1rem 0.55rem 1.1rem;
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+    .archive-toggle:hover, .archive-toggle:active { border-color: var(--accent); color: var(--text); }
+    .archive-toggle[aria-expanded="true"] { color: var(--text); }
+    .toggle-chevron { width: 15px; height: 15px; transition: transform 180ms ease; }
+    .archive-toggle[aria-expanded="true"] .toggle-chevron { transform: rotate(180deg); }
+    .archive-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 180ms ease, opacity 150ms ease;
+    }
+    .archive-drawer.is-open { grid-template-rows: 1fr; opacity: 1; }
+    .archive-drawer-inner { overflow: hidden; }
+    .archive-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      padding-top: 2rem;
+      padding-bottom: 0.5rem;
+    }
+    .subject-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+      padding-left: 0.25rem;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    .secondary-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 1.1rem 1.25rem;
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 150ms ease;
+    }
+    .secondary-card:hover, .secondary-card:active { border-color: var(--accent); }
+    .secondary-text { min-width: 0; }
+    .secondary-title {
+      font-size: 0.975rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+    }
+    .secondary-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
+    .secondary-arrow {
+      flex-shrink: 0;
+      color: var(--muted);
+      transition: color 150ms ease, transform 150ms ease;
+    }
+    .secondary-card:hover .secondary-arrow { color: var(--text); transform: translateX(2px); }
+    @media (max-width: 600px) {
+      body { padding: clamp(2.5rem, 9vh, 4.5rem) 1rem 3.5rem; }
+      header { margin-bottom: 1.85rem; }
+      .featured-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.35rem;
+        padding: 1.5rem 1.4rem;
+        border-radius: 22px;
+      }
+      .archive-section { margin-top: 2.5rem; }
+      .archive-groups { gap: 1.65rem; padding-top: 1.65rem; }
+      .card-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+      .secondary-card { padding: 1.05rem 1.15rem; border-radius: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Les Maîtres</h1>
-  <h2>À réviser</h2>
-  <div class="list" id="a-reviser">
-    <a class="card" data-until="2026-12-15T10:30:00+01:00" href="https://valouche-22.github.io/Sciences-Master/">
-      <div><div class="name">SciencesMaître</div><div class="desc">Chimie, SVT, physique, histoire des sciences</div></div>
-      <div class="arrow">→</div>
-    </a>
-    <a class="card" data-until="2026-12-15T14:30:00+01:00" href="https://valouche-22.github.io/Arts-Master/">
-      <div><div class="name">ArtsMaître</div><div class="desc">Arts plastiques, histoire des arts, musique</div></div>
-      <div class="arrow">→</div>
-    </a>
-    <a class="card" data-until="2026-12-15T17:00:00+01:00" href="https://valouche-22.github.io/Republique-Master/">
-      <div><div class="name">Républimètre</div><div class="desc">Différenciation, laïcité, valeurs</div></div>
-      <div class="arrow">→</div>
-    </a>
-  </div>
-  <h2>Évaluations passées</h2>
-  <div class="list passed" id="passees">
-    <a class="card" href="https://valouche-22.github.io/Gramma-Master/">
-      <div><div class="name">GrammaMaître</div><div class="desc">Français — grammaire</div></div>
-      <div class="arrow">→</div>
-    </a>
-    <a class="card" href="https://valouche-22.github.io/Lexique-Master/">
-      <div><div class="name">LexiMaître</div><div class="desc">Français — lexique</div></div>
-      <div class="arrow">→</div>
-    </a>
-    <a class="card" href="https://valouche-22.github.io/Ortho-Master/">
-      <div><div class="name">OrthoMaître</div><div class="desc">Français — orthographe</div></div>
-      <div class="arrow">→</div>
-    </a>
-    <a class="card" href="https://valouche-22.github.io/Conte-Master/">
-      <div><div class="name">ConteMaître</div><div class="desc">Français — littérature, le conte</div></div>
-      <div class="arrow">→</div>
-    </a>
-    <a class="card" href="https://valouche-22.github.io/Maths-Master/">
-      <div><div class="name">MathsMaître</div><div class="desc">Maths — exercices</div></div>
-      <div class="arrow">→</div>
-    </a>
-    <a class="card" href="https://valouche-22.github.io/Geometrie-Master/">
-      <div><div class="name">GéoMaître</div><div class="desc">Maths — géométrie</div></div>
-      <div class="arrow">→</div>
-    </a>
-    <a class="card" href="https://valouche-22.github.io/Didactique-Master/">
-      <div><div class="name">DidactiMaître</div><div class="desc">Maths — didactique</div></div>
-      <div class="arrow">→</div>
-    </a>
-  </div>
-</div>
-<script>
-(function () {
-  var now = new Date();
-  var revise = document.getElementById('a-reviser');
-  var passees = document.getElementById('passees');
-  Array.prototype.slice.call(revise.querySelectorAll('[data-until]')).forEach(function (card) {
-    if (now >= new Date(card.getAttribute('data-until'))) {
-      passees.insertBefore(card, passees.children[window.__n = (window.__n || 0)]); window.__n++;
-    }
-  });
-  if (!revise.children.length) revise.previousElementSibling.style.display = 'none';
-})();
-</script>
+  <main class="container">
+    <header>
+      <h1>Les Maîtres</h1>
+    </header>
+
+    <section aria-label="Plateforme principale">
+      <a class="featured-card" href="https://valouche-22.github.io/HGEMC-Master/">
+        <div class="featured-content">
+          <h2 class="featured-title">HGEMC Maître</h2>
+          <p class="featured-desc">Histoire, géographie, EMC</p>
+        </div>
+        <span class="featured-action" aria-hidden="true">
+          <span>Ouvrir</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+        </span>
+      </a>
+    </section>
+
+    <section class="archive-section" aria-label="Évaluations du premier semestre">
+      <div class="archive-header">
+        <button type="button" class="archive-toggle" id="archive-toggle" aria-expanded="false" aria-controls="archive-drawer">
+          <span>Évaluations du premier semestre</span>
+          <svg class="toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </button>
+      </div>
+
+      <div class="archive-drawer" id="archive-drawer" inert>
+        <div class="archive-drawer-inner">
+          <div class="archive-groups">
+            <div class="subject-group">
+              <h2 class="subject-title">Français</h2>
+              <div class="card-grid">
+                <a class="secondary-card" href="https://valouche-22.github.io/Gramma-Master/">
+                  <div class="secondary-text">
+                    <h3 class="secondary-title">GrammaMaître</h3>
+                    <p class="secondary-desc">Grammaire</p>
+                  </div>
+                  <svg class="secondary-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+                </a>
+                <a class="secondary-card" href="https://valouche-22.github.io/Lexique-Master/">
+                  <div class="secondary-text">
+                    <h3 class="secondary-title">LexiMaître</h3>
+                    <p class="secondary-desc">Lexique</p>
+                  </div>
+                  <svg class="secondary-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+                </a>
+                <a class="secondary-card" href="https://valouche-22.github.io/Ortho-Master/">
+                  <div class="secondary-text">
+                    <h3 class="secondary-title">OrthoMaître</h3>
+                    <p class="secondary-desc">Orthographe</p>
+                  </div>
+                  <svg class="secondary-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+                </a>
+                <a class="secondary-card" href="https://valouche-22.github.io/Conte-Master/">
+                  <div class="secondary-text">
+                    <h3 class="secondary-title">ConteMaître</h3>
+                    <p class="secondary-desc">Littérature, le conte</p>
+                  </div>
+                  <svg class="secondary-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+                </a>
+              </div>
+            </div>
+            <div class="subject-group">
+              <h2 class="subject-title">Mathématiques</h2>
+              <div class="card-grid">
+                <a class="secondary-card" href="https://valouche-22.github.io/Maths-Master/">
+                  <div class="secondary-text">
+                    <h3 class="secondary-title">MathsMaître</h3>
+                    <p class="secondary-desc">Exercices</p>
+                  </div>
+                  <svg class="secondary-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+                </a>
+                <a class="secondary-card" href="https://valouche-22.github.io/Geometrie-Master/">
+                  <div class="secondary-text">
+                    <h3 class="secondary-title">GéoMaître</h3>
+                    <p class="secondary-desc">Géométrie</p>
+                  </div>
+                  <svg class="secondary-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+                </a>
+                <a class="secondary-card" href="https://valouche-22.github.io/Didactique-Master/">
+                  <div class="secondary-text">
+                    <h3 class="secondary-title">DidactiMaître</h3>
+                    <p class="secondary-desc">Didactique</p>
+                  </div>
+                  <svg class="secondary-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+                </a>
+              </div>
+            </div>
+            <div class="subject-group">
+              <h2 class="subject-title">Autres enseignements</h2>
+              <div class="card-grid">
+                <a class="secondary-card" href="https://valouche-22.github.io/Sciences-Master/">
+                  <div class="secondary-text">
+                    <h3 class="secondary-title">SciencesMaître</h3>
+                    <p class="secondary-desc">Chimie, SVT, physique, histoire des sciences</p>
+                  </div>
+                  <svg class="secondary-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+                </a>
+                <a class="secondary-card" href="https://valouche-22.github.io/Arts-Master/">
+                  <div class="secondary-text">
+                    <h3 class="secondary-title">ArtsMaître</h3>
+                    <p class="secondary-desc">Arts plastiques, histoire des arts, musique</p>
+                  </div>
+                  <svg class="secondary-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+                </a>
+              </div>
+            </div>
+            <div class="subject-group">
+              <h2 class="subject-title">Citoyenneté</h2>
+              <div class="card-grid">
+                <a class="secondary-card" href="https://valouche-22.github.io/Republique-Master/">
+                  <div class="secondary-text">
+                    <h3 class="secondary-title">Républimètre</h3>
+                    <p class="secondary-desc">Différenciation, laïcité, valeurs</p>
+                  </div>
+                  <svg class="secondary-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('archive-toggle');
+      const drawer = document.getElementById('archive-drawer');
+      function setOpen(open) {
+        toggle.setAttribute('aria-expanded', String(open));
+        drawer.classList.toggle('is-open', open);
+        drawer.inert = !open;
+      }
+      toggle.addEventListener('click', function () {
+        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        setOpen(!isOpen);
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
+
